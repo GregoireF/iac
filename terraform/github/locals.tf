@@ -58,6 +58,8 @@ locals {
       inject_standard_files = false
     }
 
+    # Archived: a new utils is being designed from the current tools. The repository
+    # is deleted once it replaces this one; until then its npm packages stay readable.
     utils = {
       description            = "Shared utilities and tooling."
       topics                 = ["typescript", "javascript", "python", "utils", "library"]
@@ -69,7 +71,7 @@ locals {
       allow_squash_merge     = true
       allow_rebase_merge     = false
       delete_branch_on_merge = true
-      archived               = false
+      archived               = true
 
       branch_protection = {
         enabled                = true
@@ -216,6 +218,7 @@ locals {
       inject_standard_files = false
     }
 
+    # Archived: no longer maintained, to be deleted.
     notiftk = {
       description            = "TikTok live status API — REST, SSE et webhooks."
       topics                 = ["python", "fastapi", "tiktok", "api", "sse", "webhooks", "self-hosted"]
@@ -227,7 +230,7 @@ locals {
       allow_squash_merge     = true
       allow_rebase_merge     = false
       delete_branch_on_merge = true
-      archived               = false
+      archived               = true
 
       branch_protection = {
         enabled                = true
@@ -294,6 +297,7 @@ locals {
       inject_standard_files = false
     }
 
+    # Archived: no longer maintained, to be deleted.
     dd-toolkit = {
       description            = "AutoHotkey v2 toolkit for Dungeon Defenders Redux: gameplay macros (tower stacking, ability loops, Jester wheel, charge shot) and known game config fixes."
       topics                 = ["autohotkey", "autohotkey-v2", "dungeon-defenders", "dungeon-defenders-redux", "game-macro", "automation", "windows", "gaming"]
@@ -305,7 +309,7 @@ locals {
       allow_squash_merge     = true
       allow_rebase_merge     = false
       delete_branch_on_merge = true
-      archived               = false
+      archived               = true
 
       branch_protection = {
         enabled = true
