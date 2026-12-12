@@ -1,0 +1,147 @@
+# iac's own checks: the same `mise run` tasks as in the dev container, with the same tool versions
+# (mise.toml, mise.lock). The shared checks (zizmor, secrets, titles, DCO, licenses, links, Scorecard…)
+# come from actionshelf (.github/actionshelf.yml). The ruleset requires `ci passed` only, so jobs can
+# change without touching terraform/github.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: # `run:check` label (commands.yml)
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MISE_VERSION: "2026.12.6" # renovate: datasource=github-releases depName=jdx/mise
+  GITHUB_TOKEN: ${{ github.token }} # mise's github and aqua backends: authenticated, higher rate limit
+
+jobs:
+  opentofu:
+    name: opentofu
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: ${{ env.MISE_VERSION }}
+          cache: false
+          install_args: aqua:opentofu/opentofu aqua:terraform-linters/tflint aqua:terraform-docs/terraform-docs aqua:cue-lang/cue
+      - run: mise run fmt:check
+      - run: mise run validate
+      - run: mise run lint
+      - run: mise run test
+      - run: mise run norms
+      - run: mise run docs:check
+
+  policy:
+    name: policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: ${{ env.MISE_VERSION }}
+          cache: false
+          install_args: aqua:open-policy-agent/opa aqua:kubernetes/kubectl aqua:yannh/kubeconform aqua:kyverno/kyverno
+      - run: mise run policy
+      - run: mise run k8s
+
+  ansible:
+    name: ansible
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: ${{ env.MISE_VERSION }}
+          cache: false
+          install_args: aqua:astral-sh/uv pipx:ansible-core pipx:ansible-lint
+      # The cluster roles run for real in k8s-e2e.yml
+      - run: mise run ansible:lint
+
+  security:
+    name: security
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write # upload SARIF to code scanning
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: ${{ env.MISE_VERSION }}
+          cache: false
+          install_args: aqua:aquasecurity/trivy aqua:astral-sh/uv pipx:checkov
+      # SARIF first (Security tab), then the same gate as `mise run security`
+      - name: SARIF
+        run: |
+          trivy config --severity HIGH,CRITICAL --format sarif --output trivy.sarif --quiet .
+          checkov -d . --framework terraform --output sarif --output-file-path . --quiet --soft-fail
+      - uses: github/codeql-action/upload-sarif@9e0d7b8d25671d64c341c19c0152d693099fb5ba # v4.35.5
+        if: always()
+        with:
+          sarif_file: trivy.sarif
+          category: trivy-iac
+      - uses: github/codeql-action/upload-sarif@9e0d7b8d25671d64c341c19c0152d693099fb5ba # v4.35.5
+        if: always()
+        with:
+          sarif_file: results_sarif.sarif
+          category: checkov
+      - run: mise run security
+
+  docs:
+    name: docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: ${{ env.MISE_VERSION }}
+          cache: false
+          install_args: aqua:crate-ci/typos aqua:lycheeverse/lychee
+      # Internal links only: external links are checked by actionshelf's `links` entry on a schedule
+      - run: scripts/check-docs.sh --offline
+
+  ci-passed:
+    name: ci passed
+    if: always()
+    needs: [opentofu, policy, ansible, security, docs]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for r in $RESULTS; do
+            [ "$r" = success ] || { echo "::error::a required job ended with: $r"; exit 1; }
+          done

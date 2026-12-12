@@ -1,0 +1,40 @@
+name: opentofu · github · plan
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "terraform/github/**"
+      - "modules/github/**"
+      - "policies/opentofu/**"
+      - "secrets/github.sops.yaml"
+      - ".github/workflows/_tofu-*.yml"
+      - ".github/workflows/tofu-github-*.yml"
+  # The `run:plan` label (commands.yml) runs it on the pull request's branch.
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Pull request number that receives the plan comment"
+        type: string
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: tofu-github-plan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    # Secrets never reach a pull request from a fork.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    uses: ./.github/workflows/_tofu-plan.yml
+    permissions:
+      contents: read
+      pull-requests: write
+    with:
+      stack: github
+      pr: ${{ inputs.pr || '' }}
+    secrets:
+      SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+      IAC_APP_PRIVATE_KEY: ${{ secrets.IAC_APP_PRIVATE_KEY }}

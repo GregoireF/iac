@@ -1,0 +1,87 @@
+name: _tofu · apply (reusable)
+
+# Applies a stack from main (ADR 0003): plans against the encrypted state, checks that plan file with
+# the OPA policies, applies that same file, then commits the new encrypted state to the `tfstate`
+# branch through the API, which signs the commit. Callers share the `tofu-state` concurrency group.
+
+on:
+  workflow_call:
+    inputs:
+      stack:
+        description: "Stack under terraform/ (e.g. github)"
+        type: string
+        required: true
+    secrets:
+      SOPS_AGE_KEY:
+        required: true
+      IAC_APP_PRIVATE_KEY:
+        required: true
+
+permissions: {}
+
+env:
+  MISE_VERSION: "2026.12.6" # renovate: datasource=github-releases depName=jdx/mise
+
+jobs:
+  apply:
+    name: apply · ${{ inputs.stack }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Changes the account: the environment records every apply and can require the owner's approval.
+    environment: github
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: tfstate
+          path: .state
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: ${{ env.MISE_VERSION }}
+          cache: false
+          install_args: aqua:opentofu/opentofu aqua:getsops/sops aqua:open-policy-agent/conftest
+
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app
+        with:
+          app-id: ${{ vars.IAC_APP_ID }}
+          private-key: ${{ secrets.IAC_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - name: Apply
+        id: apply
+        env:
+          STACK: ${{ inputs.stack }}
+          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+        run: mise run apply "$STACK"
+
+      # Runs after a failed apply too: what was applied before the failure is in the state.
+      - name: Commit the encrypted state
+        if: always() && steps.apply.outcome != 'skipped'
+        env:
+          STACK: ${{ inputs.stack }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          file=".state/${STACK}.tfstate"
+          [ -f "$file" ] || { echo "no state written"; exit 0; }
+          if git -C .state diff --quiet -- "${STACK}.tfstate" && git -C .state ls-files --error-unmatch "${STACK}.tfstate" >/dev/null 2>&1; then
+            echo "state unchanged"; exit 0
+          fi
+          sha="$(gh api "repos/${REPO}/contents/${STACK}.tfstate?ref=tfstate" --jq .sha 2>/dev/null || true)"
+          base64 -w0 "$file" > "$RUNNER_TEMP/state.b64"
+          gh api -X PUT "repos/${REPO}/contents/${STACK}.tfstate" \
+            -f message="chore(state): apply ${STACK} at ${GITHUB_SHA::7}" \
+            -f branch=tfstate \
+            -F "content=@$RUNNER_TEMP/state.b64" \
+            ${sha:+-f sha="$sha"} > /dev/null
+          echo "state committed"

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/GregoireF/actionshelf/main/schema/actionshelf.schema.json
+# actionshelf manifest: the only CI file you edit by hand for the shared checks (docs/adr/0006-fleet-conventions.md).
+# `actionshelf sync` generates the callers and .github/dependabot.yml from it.
+# iac's own checks (OpenTofu, policies, Ansible, Kubernetes) stay in its own workflows.
+version: 1
+catalog: GregoireF/actionshelf-catalog@v0.1.0
+workflows:
+  - zizmor
+  - actions-lock
+  - secrets
+  - dependency-review
+  - pr-title
+  - branch-name
+  - dco
+  - license-headers
+  - pr-labels
+  - links
+  - labels
+  - scorecard-publish
+  - stale
+  - keepalive
+  - heal
+dependabot:
+  profile: solo-safe  # cooldown 7 days, grouped updates, majors apart
+  ecosystems: auto    # github-actions, terraform
+  automerge: [patch, minor]

@@ -1,0 +1,143 @@
+# The development environment is proven, not assumed (ADR 0014): the image is built from mise.toml,
+# every gate runs inside it, Trivy scans it, and on main it is pushed to GHCR, signed with cosign
+# (keyless) and attested (SLSA provenance, SBOM). Weekly rebuilds pick up base image fixes.
+name: devcontainer
+
+on:
+  pull_request:
+    paths:
+      - .devcontainer/**
+      - .dockerignore
+      - mise.toml
+      - mise.lock
+      - .mise/**
+      - .github/workflows/devcontainer.yml
+  push:
+    branches: [main]
+    paths:
+      - .devcontainer/**
+      - .dockerignore
+      - mise.toml
+      - mise.lock
+      - .mise/**
+      - .github/workflows/devcontainer.yml
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: devcontainer-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  MISE_VERSION: "2026.12.6" # renovate: datasource=github-releases depName=jdx/mise
+  LOCAL_TAG: iac-devcontainer:ci
+
+jobs:
+  test:
+    name: build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      security-events: write # Trivy SARIF
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: .devcontainer/Dockerfile
+          load: true
+          push: false
+          tags: ${{ env.LOCAL_TAG }}
+          secrets: |
+            github_token=${{ github.token }}
+      - name: Every gate, inside the image
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # The container user (uid 1000) writes .terraform/ and caches in the workspace.
+          chmod -R a+rwX "$GITHUB_WORKSPACE"
+          docker run --rm \
+            -e GITHUB_TOKEN -e MISE_TRUSTED_CONFIG_PATHS=/workspaces/iac \
+            -v "$GITHUB_WORKSPACE:/workspaces/iac" -w /workspaces/iac \
+            "$LOCAL_TAG" \
+            bash -lc 'git config --global --add safe.directory /workspaces/iac && mise run check'
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: ${{ env.MISE_VERSION }}
+          cache: false
+          install_args: aqua:aquasecurity/trivy
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Trivy (every finding to the Security tab)
+        run: trivy image --format sarif --output trivy-devcontainer.sarif --quiet "$LOCAL_TAG"
+      - uses: github/codeql-action/upload-sarif@9e0d7b8d25671d64c341c19c0152d693099fb5ba # v4.35.5
+        with:
+          sarif_file: trivy-devcontainer.sarif
+          category: trivy-devcontainer
+      - name: Trivy gate (fixable HIGH and CRITICAL in the base system)
+        run: trivy image --pkg-types os --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1 --quiet "$LOCAL_TAG"
+
+  publish:
+    name: publish
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write # push to GHCR
+      id-token: write # cosign keyless and attestations
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Image name
+        id: image
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}/devcontainer" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ steps.image.outputs.name }}
+          tags: |
+            type=raw,value=latest
+            type=sha,format=long
+      - name: Build and push
+        id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: .devcontainer/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: mode=max
+          sbom: true
+          cache-to: type=inline # devcontainer.json builds from this image's layers
+          secrets: |
+            github_token=${{ github.token }}
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Sign (keyless)
+        env:
+          IMAGE: ${{ steps.image.outputs.name }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: cosign sign --yes "${IMAGE}@${DIGEST}"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ steps.image.outputs.name }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true

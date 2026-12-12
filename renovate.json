@@ -1,0 +1,83 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate covers what Dependabot cannot read: mise.toml, the dev container's ARG pins and the image digests in Ansible and Kubernetes. GitHub Actions and OpenTofu providers are Dependabot's, configured by actionshelf (docs/adr/0006-fleet-conventions.md, docs/adr/0008-supply-chain.md).",
+  "extends": ["config:recommended", ":dependencyDashboard", ":semanticCommits"],
+  "timezone": "Europe/Paris",
+  "schedule": ["before 9am on monday"],
+  "minimumReleaseAge": "7 days",
+  "prConcurrentLimit": 5,
+  "labels": ["kind/build"],
+  "enabledManagers": ["mise", "dockerfile", "custom.regex", "flux", "helm-values", "kubernetes"],
+  "kubernetes": { "managerFilePatterns": ["/^kubernetes/.+\\.ya?ml$/"] },
+  "flux": { "managerFilePatterns": ["/^kubernetes/.+\\.ya?ml$/"] },
+  "customManagers": [
+    {
+      "description": "'# renovate:' annotations on ARG lines of the dev container (non-docker datasources)",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.devcontainer/Dockerfile$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>(?!docker)\\S+) depName=(?<depName>\\S+)\\r?\\nARG \\w+=(?<currentValue>\\S+)"
+      ],
+      "extractVersionTemplate": "^v?(?<version>.*)$"
+    },
+    {
+      "description": "'# renovate: datasource=docker' annotations on image:tag@digest values (tag and digest move together)",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.devcontainer/Dockerfile$/", "/^ansible/.+\\.ya?ml$/", "/^kubernetes/.+\\.ya?ml$/", "/^scripts/[^/]+\\.sh$/"],
+      "matchStrings": [
+        "# renovate: datasource=docker depName=(?<depName>\\S+)\\r?\\nARG \\w+=[^:\\s]+:(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})",
+        "# renovate: datasource=docker depName=(?<depName>\\S+)\\r?\\n\\s*[\\w-]+: \"[^\"]*:(?<currentValue>[^@\"]+)@(?<currentDigest>sha256:[a-f0-9]{64})\"",
+        "# renovate: datasource=docker depName=(?<depName>\\S+)\\r?\\n\\s*[A-Z_]+=\"[^\"]*:(?<currentValue>[^@\"]+)@(?<currentDigest>sha256:[a-f0-9]{64})\""
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "description": "'# renovate:' annotations after a value on the same line (workflow env pins such as MISE_VERSION)",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/.+\\.ya?ml$/"],
+      "matchStrings": [
+        "[\\w-]+: \"(?<currentValue>[^\"]+)\" # renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)"
+      ],
+      "extractVersionTemplate": "^v?(?<version>.*)$"
+    },
+    {
+      "description": "tflint plugins",
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)\\.tflint\\.hcl$/"],
+      "matchStrings": [
+        "version\\s*=\\s*\"(?<currentValue>[^\"]+)\"\\s+source\\s*=\\s*\"github\\.com/(?<depName>[^\"]+)\""
+      ],
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.*)$"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "One weekly pull request for every non-major update, merged once `ci passed` is green",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-minor-patch",
+      "automerge": true,
+      "platformAutomerge": true
+    },
+    {
+      "description": "mise.lock and the Python lock sidecars follow every mise.toml change",
+      "matchManagers": ["mise"],
+      "postUpgradeTasks": {
+        "commands": ["mise lock --platform linux-x64,linux-arm64,macos-arm64"],
+        "fileFilters": ["mise.lock", ".mise/locks/**"]
+      }
+    },
+    {
+      "description": "lychee tags its releases lychee-vX.Y.Z",
+      "matchDepNames": ["lycheeverse/lychee"],
+      "extractVersion": "^lychee-v(?<version>.+)$"
+    },
+    {
+      "description": "Majors always wait for a human",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["kind/breaking"]
+    }
+  ]
+}

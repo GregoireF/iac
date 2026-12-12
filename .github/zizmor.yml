@@ -1,0 +1,15 @@
+# zizmor configuration (https://docs.zizmor.sh/configuration/)
+rules:
+  # GitHub supports `uses: $/...` since July 2026 (https://docs.zizmor.sh/audits/#self-repository),
+  # but actionlint 1.7.12 still rejects it. Re-enable once actionlint accepts the syntax.
+  self-repository:
+    disable: true
+
+  # OpenTofu manages every repository of the account, so the gregoiref-iac token covers the whole
+  # installation, with the App's own permissions: they are the written contract of what automation may
+  # do (ADR 0005). Narrowing per job is not possible: the action has no input for the Variables
+  # permission OpenTofu needs. Plans never write; applies run from main only, in the `github` environment.
+  github-app:
+    ignore:
+      - _tofu-plan.yml
+      - _tofu-apply.yml

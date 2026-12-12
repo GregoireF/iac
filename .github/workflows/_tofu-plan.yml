@@ -1,0 +1,127 @@
+name: _tofu · plan (reusable)
+
+# Plans a stack against its encrypted state (ADR 0003), checks the plan with the OPA policies
+# (ADR 0007) and posts it on the pull request. Same command as in the dev container: `mise run plan`.
+
+on:
+  workflow_call:
+    inputs:
+      stack:
+        description: "Stack under terraform/ (e.g. github)"
+        type: string
+        required: true
+      pr:
+        description: "Pull request that receives the plan comment when not triggered by pull_request (`run:plan`)"
+        type: string
+        required: false
+        default: ""
+    secrets:
+      SOPS_AGE_KEY:
+        required: true
+      IAC_APP_PRIVATE_KEY:
+        required: true
+    outputs:
+      outcome:
+        description: "Plan outcome: success or failure"
+        value: ${{ jobs.plan.outputs.outcome }}
+
+permissions: {}
+
+env:
+  MISE_VERSION: "2026.12.6" # renovate: datasource=github-releases depName=jdx/mise
+
+jobs:
+  plan:
+    name: plan · ${{ inputs.stack }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    outputs:
+      outcome: ${{ steps.plan.outcome }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The encrypted state, read-only here: plans never write it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: tfstate
+          path: .state
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: ${{ env.MISE_VERSION }}
+          cache: false
+          install_args: aqua:opentofu/opentofu aqua:getsops/sops aqua:open-policy-agent/conftest
+
+      # One-hour installation token of the gregoiref-iac App: the only identity OpenTofu has (ADR 0005).
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app
+        with:
+          app-id: ${{ vars.IAC_APP_ID }}
+          private-key: ${{ secrets.IAC_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - name: Plan
+        id: plan
+        continue-on-error: true
+        env:
+          STACK: ${{ inputs.stack }}
+          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+        run: |
+          set -o pipefail
+          mise run plan "$STACK" 2>&1 | tee "$RUNNER_TEMP/plan.txt"
+
+      - name: Post plan comment
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        if: github.event_name == 'pull_request' || inputs.pr != ''
+        env:
+          STACK: ${{ inputs.stack }}
+          OUTCOME: ${{ steps.plan.outcome }}
+          PR: ${{ inputs.pr }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const fs = require('fs');
+            const raw = fs.readFileSync(`${process.env.RUNNER_TEMP}/plan.txt`, 'utf8');
+            const plan = raw.length > 55000 ? '…(truncated: see the run)\n' + raw.slice(-55000) : raw;
+            const { STACK: stack, OUTCOME: outcome, RUN_URL: run } = process.env;
+            const marker = `<!-- tofu-plan:${stack} -->`;
+            const issue = context.issue.number || Number(process.env.PR);
+            const body = [
+              marker,
+              `#### ${outcome === 'success' ? '✅' : '❌'} OpenTofu plan · \`${stack}\` · \`${outcome}\``,
+              '',
+              '<details><summary>Plan and policy check</summary>',
+              '',
+              '```text',
+              plan,
+              '```',
+              '',
+              '</details>',
+              '',
+              `> [Run](${run})`,
+            ].join('\n');
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: issue,
+            });
+            const existing = comments.find(c => c.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner, repo: context.repo.repo, comment_id: existing.id, body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue, body,
+              });
+            }
+
+      - name: Fail on plan or policy error
+        if: steps.plan.outcome == 'failure'
+        run: exit 1

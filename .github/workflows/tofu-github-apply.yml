@@ -1,0 +1,29 @@
+name: opentofu · github · apply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "terraform/github/**"
+      - "modules/github/**"
+      - "policies/opentofu/**"
+      - "secrets/github.sops.yaml"
+  workflow_dispatch:
+
+permissions: {}
+
+# One writer of the state at a time, and an apply in progress is never cancelled (ADR 0003).
+concurrency:
+  group: tofu-state
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    uses: ./.github/workflows/_tofu-apply.yml
+    permissions:
+      contents: read
+    with:
+      stack: github
+    secrets:
+      SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+      IAC_APP_PRIVATE_KEY: ${{ secrets.IAC_APP_PRIVATE_KEY }}
