@@ -1,0 +1,50 @@
+{
+  // The development environment of iac (docs/adr/0014-dev-environment.md).
+  // VS Code: "Reopen in Container". Codespaces and agents use the same file.
+  "name": "iac",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    "options": ["--secret", "id=github_token,env=GITHUB_TOKEN"],
+    // Layers of the image CI built, signed and published from main (devcontainer.yml).
+    "cacheFrom": "ghcr.io/gregoiref/iac/devcontainer:latest"
+  },
+  // k3d and Flux need room: Codespaces picks a machine at least this size.
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb"
+  },
+  "remoteUser": "dev",
+  "workspaceFolder": "/workspaces/iac",
+  "runArgs": ["--init"],
+  "features": {
+    // Docker inside the container: k3d (`mise run up`) and the docs checks run containers.
+    "ghcr.io/devcontainers/features/docker-in-docker:2@sha256:25b9f05705ffba7dbe503230ac76081419306f8c8bc88e0ce78c4ecd99a0c78c": {
+      "moby": false
+    }
+  },
+  "containerEnv": {
+    "MISE_TRUSTED_CONFIG_PATHS": "/workspaces/iac"
+  },
+  // Git hooks (pre-commit, commit-msg) for this clone. Tools are already in the image.
+  "postCreateCommand": "mise run setup",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "opentofu.vscode-opentofu",
+        "hverlin.mise-vscode",
+        "redhat.vscode-yaml",
+        "ms-kubernetes-tools.vscode-kubernetes-tools",
+        "github.vscode-github-actions",
+        "timonwong.shellcheck",
+        "davidanson.vscode-markdownlint",
+        "tsandall.opa",
+        "editorconfig.editorconfig"
+      ],
+      "settings": {
+        "files.eol": "\n",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

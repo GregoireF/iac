@@ -1,0 +1,208 @@
+# Tools and tasks of iac (docs/adr/0002-solo-flow.md; utils ADR 0004).
+# The same file drives the WSL distribution and CI (jdx/mise-action): one set of versions, one set of checks.
+# aqua: tools are verified against the vendor checksums, and signatures or provenance when published.
+# Dependabot and Renovate do not read this file yet: `mise outdated` + `mise up` in the weekly update PR.
+
+[settings]
+experimental = false
+lockfile = true          # mise.lock records the URL and checksum of every tool, per platform
+
+[tools]
+# OpenTofu and its linters
+'aqua:opentofu/opentofu' = '1.13.10'
+'aqua:terraform-linters/tflint' = '0.66.0'
+'aqua:terraform-docs/terraform-docs' = '0.25.1'
+# Secrets (ADR 0004)
+'aqua:getsops/sops' = '3.13.3'
+'aqua:FiloSottile/age' = '1.3.2'
+# Policy as code (ADR 0007)
+'aqua:open-policy-agent/opa' = '1.22.4'
+'aqua:open-policy-agent/conftest' = '0.71.1'
+'aqua:kyverno/kyverno' = '1.20.0'
+'aqua:yannh/kubeconform' = '0.8.0'
+'aqua:cue-lang/cue' = '0.18.0'                 # same pin as utils: validates norms.json and overlays
+# Kubernetes (ADR 0012)
+'aqua:k3d-io/k3d' = '5.9.0'
+'aqua:kubernetes/kubectl' = '1.37.2'
+'aqua:helm/helm' = '4.3.2'
+'aqua:fluxcd/flux2' = '2.10.0'
+# Security and workflow audits (ADR 0008)
+'aqua:aquasecurity/trivy' = '0.76.2'
+'aqua:rhysd/actionlint' = '1.7.12'
+'pipx:zizmor' = '1.32.0'
+'pipx:checkov' = '3.4.5'
+# Containers (ADR 0014)
+'aqua:hadolint/hadolint' = '2.15.1'           # same pin as utils
+# Docs
+'aqua:crate-ci/typos' = '1.52.2'               # same pin as utils
+'aqua:lycheeverse/lychee' = '0.24.2'           # same pin as utils
+# Ansible (cluster bootstrap: k3d and Flux)
+'pipx:ansible-core' = '2.22.0'
+'pipx:ansible-lint' = '26.11.0'
+# The maintainer's own tools (ADR 0006)
+'aqua:cli/cli' = '2.105.0'
+'github:GregoireF/ship-it' = '0.1.2'
+'github:GregoireF/kiwa' = '0.1.0'
+'github:GregoireF/addlicense' = '1.0.1'
+'pipx:copier' = '9.19.1'                       # templates (ADR 0009)
+# actionshelf joins once it is published (pre-alpha, not released yet)
+# Git hooks
+'pipx:pre-commit' = '4.7.0'
+# uv runs every pipx: tool above on this Python, the same way locally, in the dev container and in CI
+'aqua:astral-sh/uv' = '0.13.14'
+'core:python' = '3.13.14'                      # same pin as utils
+
+# ─── Tasks ────────────────────────────────────────────────────────────────────
+# `mise run check` mirrors CI; `mise tasks` lists every task.
+
+[tasks.setup]
+description = 'Install the tools and the git hooks (pre-commit and commit-msg)'
+run = ['mise install', 'pre-commit install --install-hooks', 'pre-commit install --hook-type commit-msg']
+
+[tasks.fmt]
+description = 'Format every HCL file in place'
+run = 'tofu fmt -recursive terraform/ modules/'
+
+[tasks.'fmt:check']
+description = 'Check HCL formatting without changing files'
+run = 'tofu fmt -check -recursive terraform/ modules/'
+
+[tasks.validate]
+description = 'Validate every stack'
+run = '''
+for stack in terraform/*/; do
+  echo "→ $stack"
+  tofu -chdir="$stack" init -backend=false -input=false -no-color >/dev/null
+  tofu -chdir="$stack" validate -no-color
+done
+'''
+
+[tasks.lint]
+description = 'tflint on every stack'
+run = 'tflint --init && for stack in terraform/*/; do echo "→ $stack"; tflint --chdir "$stack"; done'
+
+[tasks.test]
+description = 'tofu test for every module that has tests (mocked providers, no API call)'
+run = '''
+for mod in modules/*/*/; do
+  [ -d "$mod/tests" ] || continue
+  echo "→ $mod"
+  tofu -chdir="$mod" init -backend=false -input=false -no-color >/dev/null
+  tofu -chdir="$mod" test -no-color
+done
+'''
+
+[tasks.norms]
+description = "Check the vendored copy of utils' norms against its schema"
+run = 'cue vet -c modules/github/repository/norms.schema.json modules/github/repository/norms.json'
+
+[tasks.policy]
+description = 'OPA unit tests of the plan policies'
+run = 'opa test policies/opentofu -v'
+
+[tasks.k8s]
+description = 'Render the deployed overlays, then kubeconform and Kyverno'
+run = 'scripts/check-manifests.sh'
+
+[tasks.'ansible:lint']
+description = 'ansible-lint, production profile'
+dir = 'ansible'
+env = { ANSIBLE_CONFIG = 'ansible.cfg' }   # Ansible ignores ansible.cfg in a world-writable directory such as /mnt/d
+run = 'ansible-lint --profile production'
+
+[tasks.gha]
+description = 'Lint and audit the workflows'
+run = ['actionlint', 'zizmor --min-severity medium .github/workflows']
+
+[tasks.security]
+description = 'Trivy and Checkov on the infrastructure code'
+run = ['trivy config --severity HIGH,CRITICAL --exit-code 1 --quiet .', 'checkov -d . --framework terraform --compact --quiet']
+
+[tasks.'docker:lint']
+description = 'hadolint and the BuildKit checks on the dev container Dockerfile'
+run = ['hadolint .devcontainer/Dockerfile', 'docker build --check -f .devcontainer/Dockerfile .']
+
+[tasks.'devcontainer:build']
+description = 'Build the dev container image (GITHUB_TOKEN, when set, lifts the API rate limit)'
+run = 'docker build -f .devcontainer/Dockerfile --secret id=github_token,env=GITHUB_TOKEN -t iac-devcontainer:local .'
+
+[tasks.docs]
+description = 'Write the module READMEs with terraform-docs'
+run = 'scripts/terraform-docs.sh'
+
+[tasks.'docs:check']
+description = 'Fail when a module README is stale'
+depends = ['docs']
+run = 'git diff --exit-code -- modules/'
+
+[tasks.'docs:lint']
+description = 'markdownlint, typos, links and every Mermaid diagram'
+run = 'scripts/check-docs.sh'
+
+[tasks.commits]
+description = 'Check the commit messages of the branch against origin/main'
+usage = 'arg "[base]" default="origin/main"'
+run = '''
+tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
+for c in $(git rev-list "${usage_base}..HEAD"); do
+  git log -1 --format=%B "$c" >"$tmp"
+  scripts/check-commit-msg.sh "$tmp" || { echo "✗ $c"; exit 1; }
+done
+echo "✓ commits OK"
+'''
+
+[tasks.request]
+description = 'Turn a validated request issue into a signed commit and a pull request (until ship-it does it)'
+usage = 'arg "<issue>"'
+run = 'scripts/request.sh "${usage_issue}"'
+
+[tasks.check]
+description = 'Every gate CI runs on a pull request, except the cluster end-to-end run'
+depends = ['fmt:check', 'validate', 'lint', 'test', 'norms', 'policy', 'k8s', 'ansible:lint', 'gha', 'security']
+run = 'echo "✓ All checks passed."'
+
+[tasks.up]
+description = 'Create or refresh the k3d cluster and reconcile kubernetes/ through Flux'
+dir = 'ansible'
+env = { ANSIBLE_CONFIG = 'ansible.cfg' }
+run = 'ansible-playbook playbooks/cluster.yml'
+
+[tasks.down]
+description = 'Delete the local cluster and its registry'
+run = ['k3d cluster delete iac || true', 'k3d registry delete k3d-iac-registry || true']
+
+[tasks.'check:all']
+description = 'Every gate, then the k3d + Flux end-to-end run'
+depends = ['check']
+run = 'mise run up'
+
+[tasks.plan]
+description = 'Plan a stack against its encrypted state, then check the plan with the OPA policies (changes nothing)'
+usage = 'arg "<stack>" default="github"'
+run = '''
+set -euo pipefail
+stack="terraform/${usage_stack}"
+# The encrypted state lives on the tfstate branch (ADR 0003); CI checks it out, locally it is a worktree.
+if [ ! -d .state ]; then
+  git fetch --quiet origin tfstate:tfstate
+  git worktree add --quiet .state tfstate
+fi
+# Locally your gh login reads the account; in CI the gregoiref-iac App token is already set (ADR 0005).
+export GITHUB_TOKEN="${GITHUB_TOKEN:-$(gh auth token)}"
+# The passphrase reaches OpenTofu as TF_VAR_state_passphrase, never on disk in clear.
+sops exec-env secrets/state.sops.yaml "tofu -chdir=$stack init -input=false -no-color >/dev/null \
+  && tofu -chdir=$stack plan -input=false -no-color -out=plan.tfplan \
+  && tofu -chdir=$stack show -json plan.tfplan > $stack/plan.json"
+trap 'rm -f "$stack/plan.json"' EXIT
+conftest test --no-color --policy policies/opentofu "$stack/plan.json"
+'''
+
+[tasks.apply]
+description = 'CI only: plan a stack, check the plan, apply that plan file (ADR 0003)'
+usage = 'arg "<stack>" default="github"'
+run = '''
+set -euo pipefail
+[ "${GITHUB_ACTIONS:-}" = true ] || { echo "applies run in CI only, from main (ADR 0003): use mise run plan" >&2; exit 2; }
+mise run plan "${usage_stack}"
+sops exec-env secrets/state.sops.yaml "tofu -chdir=terraform/${usage_stack} apply -input=false -no-color plan.tfplan"
+'''

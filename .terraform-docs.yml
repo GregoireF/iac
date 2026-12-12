@@ -1,0 +1,33 @@
+formatter: markdown table
+
+# Same binary in the dev container and in CI, pinned in mise.toml.
+version: ">= 0.25"
+
+output:
+  file: README.md
+  mode: inject
+  # Generated tables may hold <pre> blocks and pipes inside types: markdownlint skips them
+  template: |-
+    <!-- BEGIN_TF_DOCS -->
+    <!-- markdownlint-disable -->
+    {{ .Content }}
+    <!-- markdownlint-restore -->
+    <!-- END_TF_DOCS -->
+
+settings:
+  # Provider versions come from the module constraints, not from a local .terraform lock file,
+  # so the output is the same on every machine and in CI.
+  lockfile: false
+  anchor: true
+  color: true
+  default: true
+  description: true
+  escape: false
+  indent: 2
+  required: true
+  sensitive: true
+  type: true
+
+sort:
+  enabled: true
+  by: required

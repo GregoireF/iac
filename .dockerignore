@@ -1,0 +1,5 @@
+# The dev container image needs the tool pins only; the repository is mounted at run time.
+*
+!mise.toml
+!mise.lock
+!.mise/locks/
