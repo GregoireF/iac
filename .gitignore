@@ -1,0 +1,55 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.tfstate.lock.info
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform vars (never commit secrets)
+*.tfvars
+!*.tfvars.example
+
+# GitHub App credentials
+*.pem
+*.key
+*.p8
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Go build artifacts
+*.test
+*.out
+
+# Rendered manifests (scripts/check-manifests.sh, just k8s)
+rendered/
+# Lock files belong to root stacks only, not to reusable modules
+modules/**/.terraform.lock.hcl
+# lychee link cache (scripts/check-docs.sh)
+.lycheecache
+
+# The tfstate branch, checked out as a worktree (ADR 0003)
+.state/
+# Saved plans are encrypted, but never committed
+*.tfplan
+# JSON plans hold decrypted values: never committed
+terraform/*/plan.json
+# Decrypted SOPS files
+*.dec.yaml

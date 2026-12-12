@@ -1,0 +1,15 @@
+# Licensing of this repository, in the REUSE format (https://reuse.software), as utils declares its own.
+version = 1
+
+[[annotations]]
+SPDX-FileCopyrightText = '2026 Grégoire Favreau'
+SPDX-License-Identifier = 'Apache-2.0'
+path = ['**']
+precedence = 'closest'
+
+# Vendored from utils (packages/json/), under utils' licence, until utils is released.
+[[annotations]]
+SPDX-FileCopyrightText = '2026 Grégoire Favreau'
+SPDX-License-Identifier = 'MIT OR Apache-2.0'
+path = ['modules/github/repository/norms.json', 'modules/github/repository/norms.schema.json']
+precedence = 'override'
