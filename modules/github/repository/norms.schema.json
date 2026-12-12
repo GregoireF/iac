@@ -1,0 +1,373 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+        "BranchPrefix": {
+            "description": "Conventional Branch 1.1.0 knows five purpose prefixes.",
+            "enum": [
+                "feat",
+                "fix",
+                "hotfix",
+                "release",
+                "chore"
+            ]
+        },
+        "CommitType": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "branchPrefix": {
+                    "$ref": "#/$defs/BranchPrefix"
+                },
+                "breaking": {
+                    "type": "boolean",
+                    "description": "The types that may carry \"!\" or a BREAKING CHANGE footer."
+                },
+                "gitmoji": {
+                    "type": "string",
+                    "pattern": "^\\S+$"
+                },
+                "label": {
+                    "$ref": "#/$defs/Slug"
+                },
+                "name": {
+                    "type": "string",
+                    "pattern": "^[a-z]+$"
+                },
+                "release": {
+                    "$ref": "#/$defs/Release"
+                }
+            },
+            "required": [
+                "branchPrefix",
+                "gitmoji",
+                "name",
+                "release"
+            ]
+        },
+        "Ecosystem": {
+            "enum": [
+                "bundler",
+                "cargo",
+                "devcontainers",
+                "docker",
+                "docker-compose",
+                "github-actions",
+                "gomod",
+                "npm",
+                "nuget",
+                "pip",
+                "terraform",
+                "uv"
+            ]
+        },
+        "Label": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "color": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{6}$"
+                },
+                "description": {
+                    "type": "string",
+                    "not": {
+                        "const": ""
+                    }
+                },
+                "name": {
+                    "type": "string",
+                    "pattern": "^[a-z]+/[A-Za-z0-9.-]+$"
+                },
+                "replaces": {
+                    "type": "array",
+                    "description": "GitHub default labels renamed into this one, so labeled issues keep it.",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            },
+            "required": [
+                "color",
+                "description",
+                "name"
+            ]
+        },
+        "Release": {
+            "enum": [
+                "major",
+                "minor",
+                "patch",
+                "none"
+            ]
+        },
+        "Severity": {
+            "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low"
+            ]
+        },
+        "Slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+        }
+    },
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "areaLabelColor": {
+            "type": "string",
+            "description": "A repository adds one area/<name> label per part of its product; they\nshare this color (kubernetes' area/* blue).",
+            "pattern": "^[0-9a-f]{6}$"
+        },
+        "branches": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "maxLength": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                },
+                "maxWords": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                },
+                "prefixes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/BranchPrefix"
+                    }
+                }
+            },
+            "required": [
+                "maxLength",
+                "maxWords"
+            ]
+        },
+        "commits": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "bodyWidth": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                },
+                "gitmoji": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "breaking": {
+                            "type": "string"
+                        },
+                        "release": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "breaking",
+                        "release"
+                    ]
+                },
+                "headerMaxLength": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                },
+                "headerPattern": {
+                    "type": "string",
+                    "description": "RE2 pattern a commit message matches: its first line starts with\nan optional gitmoji, a type, an optional scope, an optional \"!\",\nthen \": \" and a subject. It is not anchored at the end: GitHub\nrulesets match the whole message, and in RE2 \"$\" is the end of the\ntext, so \".*$\" would reject every message with a body or a\nSigned-off-by trailer. The header's length is ship-it's to check."
+                },
+                "subjectMaxLength": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                },
+                "types": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/CommitType"
+                    }
+                }
+            },
+            "required": [
+                "bodyWidth",
+                "gitmoji",
+                "headerMaxLength",
+                "headerPattern",
+                "subjectMaxLength"
+            ]
+        },
+        "dependabot": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "commitType": {
+                    "type": "object",
+                    "description": "The commit type each ecosystem's updates use, by ecosystem. The\nkeys are #Ecosystem values; a [string] pattern keeps it a map in\nthe generated Go.",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "cooldownDays": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                },
+                "ecosystems": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/Ecosystem"
+                    }
+                }
+            },
+            "required": [
+                "cooldownDays"
+            ]
+        },
+        "labels": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/Label"
+            }
+        },
+        "schemaVersion": {
+            "description": "Bumped when a field is removed or changes meaning.",
+            "const": 1
+        },
+        "security": {
+            "type": "object",
+            "description": "SCA, SAST and license policies (norms/security.cue), for the checks\nthat enforce them: actionshelf's dependency review and CodeQL entries.",
+            "additionalProperties": false,
+            "properties": {
+                "forbiddenArtifacts": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "extensions": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "magic": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "hex": {
+                                        "type": "string",
+                                        "pattern": "^[0-9a-f]+$"
+                                    },
+                                    "name": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "hex",
+                                    "name"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "licensesAllowed": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "lockFiles": {
+                    "type": "object",
+                    "description": "Lock files by stack (norms/supplychain.cue); typescript:<runtime>.",
+                    "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "sast": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "blockFrom": {
+                            "$ref": "#/$defs/Severity"
+                        },
+                        "remediationDays": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    "required": [
+                        "blockFrom"
+                    ]
+                },
+                "sca": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "blockFrom": {
+                            "$ref": "#/$defs/Severity"
+                        },
+                        "releaseGate": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/$defs/Severity"
+                            }
+                        },
+                        "remediationDays": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    "required": [
+                        "blockFrom"
+                    ]
+                },
+                "vex": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "context": {
+                            "type": "string"
+                        },
+                        "dir": {
+                            "type": "string"
+                        },
+                        "format": {
+                            "type": "string"
+                        },
+                        "specVersion": {
+                            "type": "string"
+                        },
+                        "suffix": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "context",
+                        "dir",
+                        "format",
+                        "specVersion",
+                        "suffix"
+                    ]
+                }
+            },
+            "required": [
+                "sast",
+                "sca",
+                "vex"
+            ]
+        }
+    },
+    "required": [
+        "areaLabelColor",
+        "branches",
+        "commits",
+        "dependabot",
+        "security"
+    ]
+}

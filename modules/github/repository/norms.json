@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "commits": {
+    "types": [
+      {
+        "name": "feat",
+        "gitmoji": "✨",
+        "branchPrefix": "feat",
+        "release": "minor",
+        "breaking": true,
+        "label": "feature"
+      },
+      {
+        "name": "fix",
+        "gitmoji": "🐛",
+        "branchPrefix": "fix",
+        "release": "patch",
+        "breaking": true,
+        "label": "bug"
+      },
+      {
+        "name": "docs",
+        "gitmoji": "📝",
+        "branchPrefix": "chore",
+        "release": "none",
+        "breaking": false,
+        "label": "docs"
+      },
+      {
+        "name": "style",
+        "gitmoji": "💄",
+        "branchPrefix": "chore",
+        "release": "none",
+        "breaking": false,
+        "label": "chore"
+      },
+      {
+        "name": "refactor",
+        "gitmoji": "♻️",
+        "branchPrefix": "chore",
+        "release": "none",
+        "breaking": true,
+        "label": "refactor"
+      },
+      {
+        "name": "perf",
+        "gitmoji": "⚡️",
+        "branchPrefix": "chore",
+        "release": "patch",
+        "breaking": false,
+        "label": "perf"
+      },
+      {
+        "name": "test",
+        "gitmoji": "✅",
+        "branchPrefix": "chore",
+        "release": "none",
+        "breaking": false,
+        "label": "test"
+      },
+      {
+        "name": "build",
+        "gitmoji": "📦️",
+        "branchPrefix": "chore",
+        "release": "none",
+        "breaking": false,
+        "label": "build"
+      },
+      {
+        "name": "ci",
+        "gitmoji": "👷",
+        "branchPrefix": "chore",
+        "release": "none",
+        "breaking": false,
+        "label": "ci"
+      },
+      {
+        "name": "chore",
+        "gitmoji": "🔧",
+        "branchPrefix": "chore",
+        "release": "none",
+        "breaking": false,
+        "label": "chore"
+      },
+      {
+        "name": "security",
+        "gitmoji": "🔒️",
+        "branchPrefix": "fix",
+        "release": "patch",
+        "breaking": false,
+        "label": "security"
+      },
+      {
+        "name": "revert",
+        "gitmoji": "⏪️",
+        "branchPrefix": "chore",
+        "release": "patch",
+        "breaking": false
+      },
+      {
+        "name": "wip",
+        "gitmoji": "🚧",
+        "branchPrefix": "chore",
+        "release": "none",
+        "breaking": false
+      }
+    ],
+    "gitmoji": {
+      "breaking": "💥",
+      "release": "🔖"
+    },
+    "subjectMaxLength": 50,
+    "headerMaxLength": 72,
+    "bodyWidth": 72,
+    "headerPattern": "^(?:\\S+ )?(?:feat|fix|docs|style|refactor|perf|test|build|ci|chore|security|revert|wip)(?:\\([^()]+\\))?!?: \\S"
+  },
+  "branches": {
+    "prefixes": [
+      "feat",
+      "fix",
+      "hotfix",
+      "release",
+      "chore"
+    ],
+    "maxWords": 4,
+    "maxLength": 32
+  },
+  "labels": [
+    {
+      "name": "kind/bug",
+      "color": "e11d21",
+      "description": "Something does not work as intended",
+      "replaces": [
+        "bug"
+      ]
+    },
+    {
+      "name": "kind/feature",
+      "color": "c7def8",
+      "description": "New feature or request",
+      "replaces": [
+        "enhancement"
+      ]
+    },
+    {
+      "name": "kind/docs",
+      "color": "c7def8",
+      "description": "Documentation only",
+      "replaces": [
+        "documentation"
+      ]
+    },
+    {
+      "name": "kind/refactor",
+      "color": "c7def8",
+      "description": "Code change that neither fixes a bug nor adds a feature"
+    },
+    {
+      "name": "kind/perf",
+      "color": "c7def8",
+      "description": "Performance improvement"
+    },
+    {
+      "name": "kind/security",
+      "color": "e11d21",
+      "description": "Security fix or hardening"
+    },
+    {
+      "name": "kind/test",
+      "color": "c7def8",
+      "description": "Tests only"
+    },
+    {
+      "name": "kind/ci",
+      "color": "c7def8",
+      "description": "Continuous integration"
+    },
+    {
+      "name": "kind/build",
+      "color": "c7def8",
+      "description": "Build system or dependencies"
+    },
+    {
+      "name": "kind/chore",
+      "color": "c7def8",
+      "description": "Maintenance"
+    },
+    {
+      "name": "kind/regression",
+      "color": "e11d21",
+      "description": "Something that used to work is broken"
+    },
+    {
+      "name": "kind/breaking",
+      "color": "e11d21",
+      "description": "Breaking change for users"
+    },
+    {
+      "name": "kind/support",
+      "color": "d455d0",
+      "description": "Question or support request",
+      "replaces": [
+        "question"
+      ]
+    },
+    {
+      "name": "kind/accessibility",
+      "color": "c7def8",
+      "description": "Accessibility",
+      "replaces": [
+        "accessibility"
+      ]
+    },
+    {
+      "name": "priority/p0",
+      "color": "e11d21",
+      "description": "Must be worked on now; needs an assignee"
+    },
+    {
+      "name": "priority/p1",
+      "color": "eb6420",
+      "description": "Next release"
+    },
+    {
+      "name": "priority/p2",
+      "color": "eb6420",
+      "description": "Long term"
+    },
+    {
+      "name": "priority/p3",
+      "color": "fbca04",
+      "description": "Backlog"
+    },
+    {
+      "name": "triage/needs-triage",
+      "color": "ededed",
+      "description": "Not reviewed by a maintainer yet"
+    },
+    {
+      "name": "triage/accepted",
+      "color": "8fc951",
+      "description": "Reviewed and accepted"
+    },
+    {
+      "name": "triage/needs-info",
+      "color": "d455d0",
+      "description": "Waiting for more information"
+    },
+    {
+      "name": "triage/duplicate",
+      "color": "d455d0",
+      "description": "Already reported elsewhere",
+      "replaces": [
+        "duplicate"
+      ]
+    },
+    {
+      "name": "triage/not-reproducible",
+      "color": "d455d0",
+      "description": "Could not be reproduced"
+    },
+    {
+      "name": "triage/invalid",
+      "color": "d455d0",
+      "description": "Not a valid report",
+      "replaces": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "triage/wontfix",
+      "color": "d455d0",
+      "description": "Will not be worked on",
+      "replaces": [
+        "wontfix"
+      ]
+    },
+    {
+      "name": "lifecycle/active",
+      "color": "8fc951",
+      "description": "Being worked on"
+    },
+    {
+      "name": "lifecycle/stale",
+      "color": "795548",
+      "description": "No activity for a long time"
+    },
+    {
+      "name": "lifecycle/frozen",
+      "color": "d3e2f0",
+      "description": "Kept open on purpose despite inactivity"
+    },
+    {
+      "name": "size/XS",
+      "color": "009900",
+      "description": "0-9 changed lines, generated files excluded"
+    },
+    {
+      "name": "size/S",
+      "color": "77bb00",
+      "description": "10-29 changed lines, generated files excluded"
+    },
+    {
+      "name": "size/M",
+      "color": "eebb00",
+      "description": "30-99 changed lines, generated files excluded"
+    },
+    {
+      "name": "size/L",
+      "color": "ee9900",
+      "description": "100-499 changed lines, generated files excluded"
+    },
+    {
+      "name": "size/XL",
+      "color": "ee5500",
+      "description": "500-999 changed lines, generated files excluded"
+    },
+    {
+      "name": "size/XXL",
+      "color": "ee0000",
+      "description": "1000 or more changed lines, generated files excluded"
+    }
+  ],
+  "areaLabelColor": "0052cc",
+  "security": {
+    "sca": {
+      "blockFrom": "low",
+      "remediationDays": {
+        "critical": 7,
+        "high": 30,
+        "medium": 90
+      },
+      "releaseGate": [
+        "critical",
+        "high"
+      ]
+    },
+    "sast": {
+      "blockFrom": "medium",
+      "remediationDays": {
+        "critical": 30,
+        "high": 30,
+        "medium": 90
+      }
+    },
+    "licensesAllowed": [
+      "MIT",
+      "Apache-2.0",
+      "Apache-2.0 WITH LLVM-exception",
+      "BSD-3-Clause",
+      "ISC",
+      "Zlib",
+      "BSL-1.0",
+      "Unlicense",
+      "Unicode-3.0",
+      "Unicode-DFS-2016",
+      "MPL-2.0",
+      "OFL-1.1"
+    ],
+    "lockFiles": {
+      "go": [
+        "go.sum"
+      ],
+      "rust": [
+        "Cargo.lock"
+      ],
+      "typescript:bun": [
+        "bun.lock"
+      ],
+      "typescript:node": [
+        "package-lock.json",
+        "pnpm-lock.yaml"
+      ],
+      "dotnet": [
+        "packages.lock.json"
+      ],
+      "python": [
+        "uv.lock"
+      ],
+      "docs": []
+    },
+    "forbiddenArtifacts": {
+      "extensions": [
+        ".exe",
+        ".dll",
+        ".so",
+        ".dylib",
+        ".a",
+        ".lib",
+        ".o",
+        ".obj",
+        ".pdb",
+        ".class",
+        ".jar",
+        ".war",
+        ".pyc",
+        ".pyo",
+        ".msi",
+        ".appimage",
+        ".deb",
+        ".rpm"
+      ],
+      "magic": [
+        {
+          "name": "PE",
+          "hex": "4d5a"
+        },
+        {
+          "name": "ELF",
+          "hex": "7f454c46"
+        },
+        {
+          "name": "Mach-O",
+          "hex": "feedface"
+        },
+        {
+          "name": "Mach-O",
+          "hex": "feedfacf"
+        },
+        {
+          "name": "Mach-O",
+          "hex": "cefaedfe"
+        },
+        {
+          "name": "Mach-O",
+          "hex": "cffaedfe"
+        },
+        {
+          "name": "Mach-O universal or Java class",
+          "hex": "cafebabe"
+        }
+      ]
+    },
+    "vex": {
+      "format": "OpenVEX",
+      "specVersion": "0.2.0",
+      "context": "https://openvex.dev/ns/v0.2.0",
+      "dir": ".vex",
+      "suffix": ".openvex.json"
+    }
+  },
+  "dependabot": {
+    "cooldownDays": 7,
+    "ecosystems": [
+      "bundler",
+      "cargo",
+      "devcontainers",
+      "docker",
+      "docker-compose",
+      "github-actions",
+      "gomod",
+      "npm",
+      "nuget",
+      "pip",
+      "terraform",
+      "uv"
+    ],
+    "commitType": {
+      "github-actions": "ci",
+      "devcontainers": "chore",
+      "bundler": "build",
+      "cargo": "build",
+      "docker": "build",
+      "docker-compose": "build",
+      "gomod": "build",
+      "npm": "build",
+      "nuget": "build",
+      "pip": "build",
+      "terraform": "build",
+      "uv": "build"
+    }
+  }
+}
