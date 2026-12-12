@@ -1,0 +1,34 @@
+# ADR 0005 — Identity: trusted publishing and short-lived tokens, everywhere they exist
+
+- Status: accepted (2026-12-10)
+
+## Context
+
+The platform held long-lived tokens: an HCP team token, Doppler service tokens, an npm token (npm revoked
+classic tokens on 2025-12-09 and caps write tokens at 90 days), personal access tokens for dispatch and
+WinGet, a signing key for the tap.
+
+## Decision
+
+| Need | Credential | Lifetime |
+|---|---|---|
+| OpenTofu → GitHub API | GitHub App `gregoiref-iac`, token minted per job by `actions/create-github-app-token` | 1 hour |
+| Cross-repository dispatch (addlicense → its satellites) | same App, installed on the target repositories | 1 hour |
+| npm (`addlicense-npm`) | npm trusted publishing (OIDC) | per run |
+| crates.io (`kiwa`) | crates.io trusted publishing (OIDC) | per run |
+| PyPI (`actionshelf`) | PyPI trusted publishing (OIDC) | per run |
+| NuGet, when a package is published | nuget.org trusted publishing (OIDC) | per run |
+| Signing releases and OCI artifacts | cosign keyless + GitHub artifact attestations | per run |
+| WinGet submissions | fine-grained PAT, `public_repo` on the fork only — no OIDC exists | 90 days, inventoried |
+| Tap commit signing | SSH signing key of the tap's `publish` environment | 1 year, inventoried |
+| App private key, CI age key | GitHub Actions secrets | 1 year, inventoried |
+
+Every remaining long-lived credential is in `secrets/inventory.yaml` with its rotation command.
+
+## Consequences
+
+- No personal access token reaches OpenTofu; the App's permissions are the written contract of what
+  automation may do. `administration: write`, needed for settings and rulesets, also allows deleting a
+  repository: that power is bounded by `prevent_destroy` and by the policy, which allows a destroy only for a
+  repository decommissioned with a verified backup ([ADR 0013](0013-self-service.md)).
+- Each trusted-publishing switch is one change in the consuming repository's workflow, listed in the roadmap.
