@@ -1,0 +1,8 @@
+---
+# Local Kubernetes: k3d (k3s) + k3d registry + Flux reconciling kubernetes/ from an OCI artifact.
+# Run: mise run up
+- name: Local cluster
+  hosts: local
+  roles:
+    - role: k3d_cluster
+    - role: flux_bootstrap
