@@ -1,0 +1,7 @@
+# SOPS encrypts every secrets/*.sops.yaml file for two age recipients (ADR 0004).
+# The keys below are public. The owner key is backed up offline; the CI key is the SOPS_AGE_KEY secret.
+creation_rules:
+  - path_regex: (^|/)secrets/.*\.sops\.yaml$
+    age: >-
+      age1cjyauslg2v3kwp59kd8j4rejc5kvrn7438zzpqsem3n80j8yd4mqaqyj29,
+      age1u2v5flt8qsal49k6qw6ak88a5vg3hy50ehq9k66gm3gaytw5cpaq3gzkl0
