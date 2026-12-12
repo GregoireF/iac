@@ -75,7 +75,7 @@ jobs:
         with:
           version: ${{ env.MISE_VERSION }}
           cache: false
-          install_args: aqua:astral-sh/uv pipx:ansible-core pipx:ansible-lint
+          install_args: core:python aqua:astral-sh/uv pipx:ansible-core pipx:ansible-lint
       # The cluster roles run for real in k8s-e2e.yml
       - run: mise run ansible:lint
 
@@ -94,7 +94,7 @@ jobs:
         with:
           version: ${{ env.MISE_VERSION }}
           cache: false
-          install_args: aqua:aquasecurity/trivy aqua:astral-sh/uv pipx:checkov
+          install_args: core:python aqua:aquasecurity/trivy aqua:astral-sh/uv pipx:checkov
       # SARIF first (Security tab), then the same gate as `mise run security`
       - name: SARIF
         run: |
