@@ -375,5 +375,6 @@ locals {
     "ship-it" = { CODE_SCANNING = "true", SCORECARD_PUBLISH = "true" }
     kiwa      = { CODE_SCANNING = "true", SCORECARD_PUBLISH = "true" }
     telly     = { CODE_SCANNING = "true" }
+    iac       = { IAC_APP_CLIENT_ID = "Iv23li2pQaRPktL7sP4O" } # the App's client ID, not a secret
   }
 }

@@ -47,7 +47,7 @@ leaves its secret as it is on GitHub, so the file can start with the values that
 
 Create the App `gregoiref-iac` in the account settings, without a webhook, with these repository
 permissions: Administration, Contents, Environments, Secrets, Variables (read and write), Metadata
-(read). Install it on every repository of the account. Keep its App ID and generate a private key.
+(read). Install it on every repository of the account. Keep its client ID and generate a private key (Credentials, Key pairs).
 
 ## 4. Create the new repository
 
@@ -65,7 +65,7 @@ permissions: Administration, Contents, Environments, Secrets, Variables (read an
    ```sh
    gh secret set SOPS_AGE_KEY -R GregoireF/iac < ci.agekey
    gh secret set IAC_APP_PRIVATE_KEY -R GregoireF/iac < gregoiref-iac.private-key.pem
-   gh variable set IAC_APP_ID -R GregoireF/iac --body "<App ID>"
+   gh variable set IAC_APP_CLIENT_ID -R GregoireF/iac --body "<client ID>"
    ```
 
    Then delete `ci.agekey` and the `.pem` file.
@@ -95,6 +95,6 @@ default branch of `iac` is protected, and every change goes through a pull reque
 ## 7. Clean up
 
 - Remove `terraform/github/imports.tf` in a pull request: its plan must show no change.
-- Add `IAC_APP_ID` to `actions_variables` for `iac`, with an `import` block, so OpenTofu owns it too.
+- Add `IAC_APP_CLIENT_ID` to `actions_variables` for `iac`: the variables' `import` block adopts it.
 - Revoke the old tokens, then delete the HCP organisation and the Doppler projects.
 - Run `ship sync` on `iac` for its labels.
