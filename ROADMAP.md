@@ -37,7 +37,7 @@ aims for; `1.0.0` is cut when every milestone up to it has met its exit criterio
 - [ ] security: immutable releases on every repository, set by the apply
 - [ ] security: OpenSSF Best Practices badge; every Scorecard finding fixed or explained
 - [x] feat: scheduled job opens an issue 30 days before a credential of `secrets/inventory.yaml` expires
-- [ ] feat: the App dispatches for addlicense instead of `DISPATCH_TOKEN`
+- [x] feat: addlicense-action pulls each addlicense release; `DISPATCH_TOKEN` is gone
 - [ ] chore: the remaining tokens are new and written to `secrets/github.sops.yaml`; the old ones are revoked
 - [ ] chore: telly's channels workflow reads `CHANNELS_SIGNING_KEY` (telly#13)
 
