@@ -9,7 +9,7 @@ flowchart LR
   ask["run:release label<br/>or manual run"] --> plan["ship release plan<br/>on main"]
   plan --> pr["PR chore(release): vX.Y.Z<br/>CHANGELOG.md, signed by the App"]
   pr -->|"checks green, you merge"| env{"release environment<br/>you approve"}
-  env --> rel["tag vX.Y.Z and<br/>GitHub release (immutable)"]
+  env --> rel["tag vX.Y.Z and GitHub release (immutable)<br/>source, SBOM, attestations"]
 ```
 
 ## What you do
@@ -25,6 +25,22 @@ flowchart LR
 
 When no commit since the last tag calls for a release (only `docs`, `chore`, `ci`…), the run says so and
 opens nothing.
+
+## What a release holds
+
+| File | What it is |
+|---|---|
+| `iac-vX.Y.Z.tar.gz` | The source at the tag (`git archive`) |
+| `iac-vX.Y.Z.cdx.json` | [CycloneDX](https://cyclonedx.org) SBOM from `mise run sbom`: the Python tool locks (Trivy), every tool of `mise.lock` with its checksum, the OpenTofu providers, the Helm charts Flux pulls |
+
+Both files carry a build provenance attestation, and the SBOM is attested as the archive's bill of
+materials. Check them with `gh`:
+
+```bash
+gh release download v0.1.0 -R GregoireF/iac
+gh attestation verify iac-v0.1.0.tar.gz -R GregoireF/iac
+gh attestation verify iac-v0.1.0.tar.gz -R GregoireF/iac --predicate-type https://cyclonedx.org/bom
+```
 
 ## How the version and the notes are chosen
 

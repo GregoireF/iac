@@ -44,6 +44,8 @@ rendered/
 modules/**/.terraform.lock.hcl
 # lychee link cache (scripts/check-docs.sh)
 .lycheecache
+# SBOMs written by `mise run sbom`: release assets, never committed
+*.cdx.json
 
 # The tfstate branch, checked out as a worktree (ADR 0003)
 .state/

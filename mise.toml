@@ -138,6 +138,14 @@ run = 'git diff --exit-code -- modules/'
 description = 'markdownlint, typos, links and every Mermaid diagram'
 run = 'scripts/check-docs.sh'
 
+[tasks.sbom]
+description = 'CycloneDX SBOM of the tools, OpenTofu providers, Flux charts and Python tool locks'
+usage = '''
+arg "[output]" default="sbom.cdx.json"
+arg "[version]" default=""
+'''
+run = 'scripts/sbom.sh "${usage_output}" ${usage_version:+"$usage_version"}'
+
 [tasks.commits]
 description = 'Check the commit messages of the branch against origin/main'
 usage = 'arg "[base]" default="origin/main"'

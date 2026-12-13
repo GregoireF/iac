@@ -11,6 +11,7 @@ They are not operator scripts: operations go through code, issue forms, labels o
 | `check-manifests.sh` | `mise run k8s`, `ci.yml` | renders the deployed overlays, kubeconform (with Flux CRDs), Kyverno |
 | `check-docs.sh` | `mise run docs:lint`, `ci.yml` | markdownlint, typos, lychee, renders every Mermaid block |
 | `terraform-docs.sh` | pre-commit hook, `mise run docs` | injects terraform-docs into every module README |
+| `sbom.sh` | `mise run sbom`, `release.yml` | CycloneDX SBOM: Trivy's view of the tree, plus the tools of `mise.lock`, the OpenTofu providers and the Flux charts, which Trivy does not read |
 | `request.py` | `requests.yml`, `request.sh` | parses and validates a request form, applies it to the working tree (standard library only) |
 | `request.sh` | `mise run request <n>` | re-validates a `request:ready` issue on a branch from `origin/main`, signed commit, pull request |
 
