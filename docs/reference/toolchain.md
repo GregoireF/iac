@@ -26,10 +26,15 @@ pre-commit alike.
 
 | Backend | Tools | Verification |
 |---|---|---|
-| `aqua` | OpenTofu, tflint, terraform-docs, sops, age, OPA, conftest, Kyverno, kubeconform, CUE, k3d, kubectl, Helm, Flux, Trivy, actionlint, hadolint, typos, lychee, gh, uv | checksums (and signatures where the vendor publishes them) from the aqua registry, recorded in `mise.lock` |
+| `aqua` | OpenTofu, tflint, terraform-docs, sops, rage, OPA, Kyverno, kubeconform, CUE, k3d, kubectl, Helm, Flux, Trivy, actionlint, hadolint, typos, lychee, gh, uv | checksums (and signatures where the vendor publishes them) from the aqua registry, recorded in `mise.lock` |
 | `pipx` (through uv) | zizmor, Checkov, ansible-core, ansible-lint, Copier, pre-commit | exact version; the full dependency graph is locked in `.mise/locks/`, resolved for the pinned Python only (`python` option) |
 | `github` | ship-it, kiwa, addlicense | release asset checksum, recorded in `mise.lock` |
-| `core` | Python | the same version as utils |
+| `core` | Python | 3.13 like utils, at its latest patch; every `pipx` tool is locked for it |
+
+Two tools were replaced to shrink what Trivy finds in the dev container. `rage`, the Rust implementation
+of age, makes the keys (`rage-keygen --pq=false`, the classic X25519 keys the SOPS files use): the age
+binary carried 168 fixable findings from its Go build. `opa eval` checks the plans: Conftest only wrapped
+OPA, and added its own Go dependencies.
 
 `mise.lock` covers `linux-x64`, `linux-arm64` and `macos-arm64`. A version change without a lock change
 fails `mise install --locked`; Renovate runs `mise lock` after each bump.

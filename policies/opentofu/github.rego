@@ -1,5 +1,5 @@
-# Policies evaluated by Conftest on the JSON plan (`tofu show -json plan.out > plan.json`).
-# https://www.conftest.dev/ — Rego v1 syntax (OPA 1.x).
+# Policies evaluated by OPA (`opa eval`, mise run plan) on the JSON plan (`tofu show -json`).
+# Rego v1 syntax (OPA 1.x); every `deny` message blocks the plan.
 # They are an independent safety net: they still hold if a module loses its own protections.
 package main
 

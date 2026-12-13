@@ -22,7 +22,7 @@ There is no operator script. Every operation is one of four things:
 Locally, `mise run <task>` runs checks only; the few acts that only a person can do use the standard tool
 directly, and are listed in the how-to with the exact command:
 
-- create the owner age key (`age-keygen`) and store it offline;
+- create the owner age key (`rage-keygen --pq=false`) and store it offline;
 - upload the CI age key once (`gh secret set SOPS_AGE_KEY`);
 - create the platform's GitHub App from its manifest (one click on a prefilled form);
 - declare trusted publishers on registries that have no API for it.

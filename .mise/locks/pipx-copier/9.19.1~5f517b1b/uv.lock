@@ -1,9 +1,9 @@
 version = 1
 revision = 5
-requires-python = "==3.13.14"
+requires-python = "==3.13.18"
 
 [options]
-exclude-newer = "2026-12-12T15:39:49.420378608Z"
+exclude-newer = "2026-12-12T16:31:42.426299866Z"
 
 [[package]]
 name = "annotated-types"
