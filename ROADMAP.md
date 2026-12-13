@@ -61,8 +61,8 @@ project in line with it ([ADR 0006](docs/adr/0006-fleet-conventions.md)).
 - [ ] refactor: addlicense-action releases through a release pull request (no push to main), then gets the
   pull request rule and tag protection; its floating major tag moves as an exception
 - [ ] feat: Renovate with one shared preset from utils on every repository; Dependabot keeps only security alerts
-- [ ] fix: the pipx tool locks resolve only the pinned Python; mise writes `requires-python >= 3.10`, so
-  Dependabot reports versions that only Python < 3.11.5 would install
+- [x] fix: the pipx tool locks resolve only the pinned Python (the `python` tool option), so Dependabot no
+  longer reports versions that only an older Python would install
 - [ ] feat: profile README generated from the inventory between markers, the hand-written part kept
 - [ ] ci: `reuse lint` in every repository (REUSE.toml, as utils ADR 0017); vendored files keep their upstream licence
 - [ ] feat: `iac` uses ship-it, actionshelf, addlicense and kiwa itself

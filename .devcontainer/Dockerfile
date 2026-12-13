@@ -12,6 +12,8 @@ FROM ${DEBIAN_IMAGE}
 
 # renovate: datasource=github-releases depName=jdx/mise
 ARG MISE_VERSION=2026.12.6
+# The release key of mise (https://mise.jdx.dev/gpg-key.pub): its checksums must carry this signature
+ARG MISE_GPG_FINGERPRINT=24853EC9F655CE80B48E6C3A8B81C9D17413A06D
 # A user name, not a secret (DL3064 matches the word "user")
 # hadolint ignore=DL3064
 ARG USERNAME=dev
@@ -20,20 +22,32 @@ ARG USER_GID=1000
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# System packages, then mise from its signed apt repository (https://mise.jdx.dev/installing-mise.html#apt).
-# hadolint ignore=DL3008
+# System packages, with the Debian security fixes the base image does not have yet, then mise from its
+# GitHub release. The apt repository of mise keeps only the latest
+# version, so a pinned version comes from the release: its checksums are signed with the key of
+# https://mise.jdx.dev/gpg-key.pub, and the archive must match them.
+# hadolint ignore=DL3008,DL3003
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
     rm -f /etc/apt/apt.conf.d/docker-clean \
  && apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends \
       bash-completion ca-certificates curl git gnupg jq less openssh-client python3 sudo unzip xz-utils \
- && install -d -m 0755 /etc/apt/keyrings \
- && curl -fsSL https://mise.jdx.dev/gpg-key.pub | gpg --dearmor -o /etc/apt/keyrings/mise-archive-keyring.gpg \
- && echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.gpg arch=$(dpkg --print-architecture)] https://mise.jdx.dev/deb stable main" \
-      > /etc/apt/sources.list.d/mise.list \
- && apt-get update \
- && apt-get install -y --no-install-recommends "mise=${MISE_VERSION}"
+ && arch="$(dpkg --print-architecture | sed 's/amd64/x64/')" \
+ && archive="mise-v${MISE_VERSION}-linux-${arch}.tar.gz" \
+ && release="https://github.com/jdx/mise/releases/download/v${MISE_VERSION}" \
+ && tmp="$(mktemp -d)" && cd "${tmp}" \
+ && export GNUPGHOME="${tmp}/gnupg" && install -d -m 0700 "${GNUPGHOME}" \
+ && curl -fsSL https://mise.jdx.dev/gpg-key.pub | gpg --batch --quiet --import \
+ && curl -fsSLO "${release}/SHASUMS256.asc" -O "${release}/${archive}" \
+ && gpg --batch --quiet --status-fd 1 --output SHASUMS256.txt --decrypt SHASUMS256.asc \
+      | grep -q "^\[GNUPG:\] VALIDSIG ${MISE_GPG_FINGERPRINT} " \
+ && sha256sum --check --ignore-missing --strict SHASUMS256.txt | grep -qx "\(\./\)\?${archive}: OK" \
+ && tar -xzf "${archive}" \
+ && install -m 0755 mise/bin/mise /usr/local/bin/mise \
+ && cd / && rm -rf "${tmp}" \
+ && mise --version
 
 # A non-root user with sudo (the docker-in-docker feature and apt need it), as the devcontainer spec expects.
 RUN groupadd --gid "${USER_GID}" "${USERNAME}" \

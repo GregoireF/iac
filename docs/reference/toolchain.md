@@ -27,7 +27,7 @@ pre-commit alike.
 | Backend | Tools | Verification |
 |---|---|---|
 | `aqua` | OpenTofu, tflint, terraform-docs, sops, age, OPA, conftest, Kyverno, kubeconform, CUE, k3d, kubectl, Helm, Flux, Trivy, actionlint, hadolint, typos, lychee, gh, uv | checksums (and signatures where the vendor publishes them) from the aqua registry, recorded in `mise.lock` |
-| `pipx` (through uv) | zizmor, Checkov, ansible-core, ansible-lint, Copier, pre-commit | exact version; the full dependency graph is locked in `.mise/locks/` |
+| `pipx` (through uv) | zizmor, Checkov, ansible-core, ansible-lint, Copier, pre-commit | exact version; the full dependency graph is locked in `.mise/locks/`, resolved for the pinned Python only (`python` option) |
 | `github` | ship-it, kiwa, addlicense | release asset checksum, recorded in `mise.lock` |
 | `core` | Python | the same version as utils |
 
