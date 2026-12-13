@@ -61,9 +61,10 @@ locals {
     }
 
     homebrew-tap = {
-      description = "Homebrew formulae and Scoop manifests for GregoireF tools, verified and install-tested before they are published."
-      topics      = ["homebrew", "homebrew-tap", "scoop", "scoop-bucket", "cli", "devtools", "supply-chain"]
-      visibility  = "public"
+      description  = "Homebrew formulae, Scoop manifests and a catalog for the GregoireF command-line tools; each version is verified and install-tested before it is published."
+      homepage_url = "https://gregoiref.github.io/homebrew-tap/"
+      topics       = ["homebrew", "homebrew-tap", "scoop", "scoop-bucket", "winget", "nix", "package-manager", "cli", "developer-tools", "supply-chain-security"]
+      visibility   = "public"
       # Nightly install tests open an issue when an install breaks; the issue
       # template sends tool bugs to the tool's repository.
       has_issues             = true
@@ -93,8 +94,8 @@ locals {
     }
 
     addlicense = {
-      description = "Fast, minimal license header manager for monorepos and CI pipelines."
-      topics      = ["go", "cli", "license", "spdx", "reuse", "compliance", "oss-tooling", "devtools", "ci"]
+      description = "Command-line tool that adds, checks and removes SPDX license headers in source files, for monorepos and CI."
+      topics      = ["go", "cli", "license", "license-headers", "spdx", "reuse", "compliance", "developer-tools", "ci"]
       visibility  = "public"
       has_issues  = true
       # Its former wiki pages live in docs/ (ADR 0017).
@@ -117,8 +118,8 @@ locals {
     }
 
     addlicense-action = {
-      description            = "GitHub Action — add, check and remove license headers using addlicense."
-      topics                 = ["github-action", "license", "spdx", "reuse", "compliance", "ci", "devtools"]
+      description            = "GitHub Action that adds, checks and removes SPDX license headers with addlicense."
+      topics                 = ["github-action", "github-actions", "license", "license-headers", "spdx", "reuse", "compliance", "developer-tools", "ci"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -144,8 +145,8 @@ locals {
     }
 
     ship-it = {
-      description            = "You write code, ship-it handles git and GitHub: branches, conventional commits, pull requests, stacks and undo."
-      topics                 = ["go", "cli", "git", "github", "pull-requests", "conventional-commits", "stacked-prs", "mcp", "developer-tools", "devtools"]
+      description            = "Command-line tool that turns work in progress into a branch, a conventional commit and a GitHub pull request, with checks, a secret scan and undo."
+      topics                 = ["go", "cli", "git", "github", "pull-requests", "conventional-commits", "stacked-prs", "developer-tools", "mcp", "ai-agents"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -220,8 +221,8 @@ locals {
     # The only disposable target for every tool's live tests (ADR 0015): pull requests, stacks,
     # merges of every kind, tags. No protection, so tests can do what they need.
     sandbox = {
-      description            = "Disposable target for the live tests of ship-it, kiwa, actionshelf and addlicense."
-      topics                 = ["sandbox", "testing"]
+      description            = "Disposable target of the live tests of the GregoireF tools; its branches, pull requests and tags may be deleted at any time."
+      topics                 = ["sandbox", "testing", "integration-testing"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -241,8 +242,8 @@ locals {
     }
 
     kiwa = {
-      description            = "Find any project, run any task: one fuzzy search over every task of every project, for you and your AI agents."
-      topics                 = ["rust", "cli", "tui", "developer-tools", "devtools", "task-runner", "monorepo", "workspace", "docker", "devcontainer", "mcp", "ai-agents"]
+      description            = "Command-line tool and terminal UI that lists every task of every project on a machine, from their manifests, and runs it; also an MCP server."
+      topics                 = ["rust", "cli", "tui", "developer-tools", "task-runner", "monorepo", "workspace", "docker", "devcontainer", "mcp", "ai-agents"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -281,8 +282,8 @@ locals {
     # Profile repository: its workflows draw the cards and merge their own pull requests. The README
     # keeps its hand-written part; iac only adds a generated block between markers (roadmap).
     GregoireF = {
-      description            = "My GitHub profile. Every card is drawn by a small TypeScript generator and refreshed by GitHub Actions."
-      topics                 = ["automation", "bun", "github-actions", "profile-readme", "svg", "typescript"]
+      description            = "Source of the GregoireF GitHub profile: a TypeScript generator draws its README cards, refreshed by GitHub Actions."
+      topics                 = ["profile-readme", "github-profile", "typescript", "bun", "svg", "github-actions", "automation"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -307,8 +308,8 @@ locals {
     }
 
     telly = {
-      description            = "Live French TV and radio for Windows, simple enough for an elderly relative: big tiles, a remote-like keyboard, silent updates."
-      topics                 = ["windows", "wpf", "dotnet", "tv", "radio", "iptv", "velopack", "accessibility", "libvlc"]
+      description            = "Windows app for live French TV and radio, made for elderly users: big tiles, a remote-like keyboard and silent updates."
+      topics                 = ["windows", "desktop-app", "wpf", "dotnet", "csharp", "tv", "radio", "iptv", "libvlc", "velopack", "accessibility"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -373,8 +374,8 @@ locals {
     # an unprotected main (the signed root commit); a follow-up pull request turns protection on,
     # with the checks actionshelf writes, before the initialization pull request merges.
     utils = {
-      description            = "Fleet norms, shared configurations and libraries, generated from CUE."
-      topics                 = ["cue", "norms", "configuration"]
+      description            = "Shared norms, configurations and libraries of the GregoireF repositories, generated from CUE."
+      topics                 = ["cue", "norms", "configuration", "conventions", "platform-engineering"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
