@@ -367,6 +367,30 @@ locals {
         require_pr_reviews     = true
       }
     }
+
+    # Fleet norms, shared configurations and libraries, generated from CUE. Its first push needs
+    # an unprotected main (the signed root commit); a follow-up pull request turns protection on,
+    # with the checks actionshelf writes, before the initialization pull request merges.
+    utils = {
+      description            = "Fleet norms, shared configurations and libraries, generated from CUE."
+      topics                 = ["cue", "norms", "configuration"]
+      visibility             = "public"
+      has_issues             = true
+      has_wiki               = false
+      has_projects           = false
+      allow_merge_commit     = false
+      allow_squash_merge     = true
+      allow_rebase_merge     = false
+      delete_branch_on_merge = true
+      archived               = false
+      inject_standard_files  = false
+      allow_auto_merge       = true
+
+      branch_protection = {
+        enabled                = false
+        required_status_checks = []
+      }
+    }
   }
 
   # Repository variables that switch jobs on in the repositories' own workflows: code scanning
@@ -375,6 +399,7 @@ locals {
     "ship-it" = { CODE_SCANNING = "true", SCORECARD_PUBLISH = "true" }
     kiwa      = { CODE_SCANNING = "true", SCORECARD_PUBLISH = "true" }
     telly     = { CODE_SCANNING = "true" }
+    utils     = { CODE_SCANNING = "true", SCORECARD_PUBLISH = "true" }
     iac       = { IAC_APP_CLIENT_ID = "Iv23li2pQaRPktL7sP4O" } # the App's client ID, not a secret
   }
 }
