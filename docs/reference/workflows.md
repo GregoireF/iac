@@ -43,6 +43,7 @@ flowchart TB
 | `commands.yml` | pull request labelled `run:*` (owner only) | Dispatches plans, the end-to-end run or every gate on the PR branch, then removes the label |
 | `stale.yml` | weekly, manual | Marks and closes inactive issues and pull requests |
 | `app-token-keepalive.yml` | monthly, manual | Exchanges the App's refresh token so it never lapses; fails when the owner must authorize the App again ([Authorize the App](../how-to/authorize-the-app.md)) |
+| `credential-expiry.yml` | weekly, manual, inventory pull requests | Opens an issue 30 days before a credential of `secrets/inventory.yaml` expires; warns on an expiry that is not a date |
 
 ## Conventions
 

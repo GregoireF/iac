@@ -36,7 +36,7 @@ aims for; `1.0.0` is cut when every milestone up to it has met its exit criterio
 - [ ] security: the dev container image carries a SLSA provenance attestation; builds reuse it as cache
 - [ ] security: immutable releases on every repository, set by the apply
 - [ ] security: OpenSSF Best Practices badge; every Scorecard finding fixed or explained
-- [ ] feat: scheduled job opens an issue 30 days before a credential of `secrets/inventory.yaml` expires
+- [x] feat: scheduled job opens an issue 30 days before a credential of `secrets/inventory.yaml` expires
 - [ ] feat: the App dispatches for addlicense instead of `DISPATCH_TOKEN`
 - [ ] chore: the remaining tokens are new and written to `secrets/github.sops.yaml`; the old ones are revoked
 - [ ] chore: telly's channels workflow reads `CHANNELS_SIGNING_KEY` (telly#13)
