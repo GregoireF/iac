@@ -10,8 +10,6 @@ data "sops_file" "github" {
 
 locals {
   repository_secrets = {
-    # addlicense's release dispatches to addlicense-action (ADR 0005 replaces it with the App).
-    "addlicense:DISPATCH_TOKEN" = { repository = "addlicense", name = "DISPATCH_TOKEN", key = "addlicense_dispatch_token" }
     # The profile's card generators.
     "GregoireF:METRICS_TOKEN"  = { repository = "GregoireF", name = "METRICS_TOKEN", key = "profile_metrics_token" }
     "GregoireF:WAKATIME_TOKEN" = { repository = "GregoireF", name = "WAKATIME_TOKEN", key = "profile_wakatime_token" }

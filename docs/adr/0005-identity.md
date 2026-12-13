@@ -1,6 +1,7 @@
 # ADR 0005 — Identity: trusted publishing and short-lived tokens, everywhere they exist
 
-- Status: accepted (2026-12-10), amended (2026-12-13: the App's user access token creates repositories)
+- Status: accepted (2026-12-10), amended (2026-12-13: the App's user access token creates repositories;
+  releases are pulled downstream instead of dispatched)
 
 ## Context
 
@@ -14,13 +15,13 @@ WinGet, a signing key for the tap.
 |---|---|---|
 | OpenTofu → GitHub API | GitHub App `gregoiref-iac`, token minted per job by `actions/create-github-app-token` | 1 hour |
 | Repository creation in the personal account (an installation token cannot) | same App, user access token from a refresh token the apply rotates; kept alive monthly | 8 hours (refresh: 6 months after last use) |
-| Cross-repository dispatch (addlicense → its satellites) | same App, installed on the target repositories | 1 hour |
+| addlicense → addlicense-action and the tap | none: each pulls new releases on a schedule, so no token crosses repositories | — |
 | npm (`addlicense-npm`) | npm trusted publishing (OIDC) | per run |
 | crates.io (`kiwa`) | crates.io trusted publishing (OIDC) | per run |
 | PyPI (`actionshelf`) | PyPI trusted publishing (OIDC) | per run |
 | NuGet, when a package is published | nuget.org trusted publishing (OIDC) | per run |
 | Signing releases and OCI artifacts | cosign keyless + GitHub artifact attestations | per run |
-| WinGet submissions | fine-grained PAT, `public_repo` on the fork only — no OIDC exists | 90 days, inventoried |
+| WinGet submissions | fine-grained PAT, `public_repo` on the fork only — no OIDC exists | 1 year, inventoried |
 | Tap commit signing | SSH signing key of the tap's `publish` environment | 1 year, inventoried |
 | App private key, CI age key | GitHub Actions secrets | 1 year, inventoried |
 
