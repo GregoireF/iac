@@ -7,7 +7,7 @@
 [![ci](https://github.com/GregoireF/iac/actions/workflows/ci.yml/badge.svg)](https://github.com/GregoireF/iac/actions/workflows/ci.yml)
 [![k8s-e2e](https://github.com/GregoireF/iac/actions/workflows/k8s-e2e.yml/badge.svg)](https://github.com/GregoireF/iac/actions/workflows/k8s-e2e.yml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/GregoireF/iac/badge)](https://securityscorecards.dev/viewer/?uri=github.com/GregoireF/iac)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/GregoireF/iac)
 
 ## Why
 
