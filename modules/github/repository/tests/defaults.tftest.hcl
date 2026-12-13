@@ -587,6 +587,58 @@ run "environment_protected_branches_sends_the_policy" {
     condition     = github_repository_environment.this["release"].deployment_branch_policy[0].protected_branches == true
     error_message = "a \"protected\" environment must allow protected branches only"
   }
+
+  assert {
+    condition     = length(github_repository_environment.this["release"].reviewers) == 0
+    error_message = "an environment without reviewers must send no reviewers block"
+  }
+}
+
+run "environment_reviewers_are_user_ids" {
+  command = plan
+
+  override_data {
+    target = data.github_user.reviewer["test-owner"]
+    values = { id = "16638358" }
+  }
+
+  variables {
+    config = {
+      description            = "Test repository"
+      topics                 = ["test", "mock"]
+      visibility             = "public"
+      has_issues             = true
+      has_wiki               = false
+      has_projects           = false
+      allow_merge_commit     = false
+      allow_squash_merge     = true
+      allow_rebase_merge     = false
+      delete_branch_on_merge = true
+      archived               = false
+      inject_standard_files  = false
+      allow_auto_merge       = false
+
+      branch_protection = {
+        enabled                = true
+        required_status_checks = ["Plan"]
+      }
+
+      environments = {
+        release = { deployment_branch_policy = "protected", reviewers = ["test-owner"] }
+      }
+      deploy_keys = {}
+    }
+  }
+
+  assert {
+    condition     = toset(github_repository_environment.this["release"].reviewers[0].users) == toset([16638358])
+    error_message = "reviewers must reach the API as user IDs"
+  }
+
+  assert {
+    condition     = github_repository_environment.this["release"].prevent_self_review == false
+    error_message = "the maintainer who starts a release must be able to approve it"
+  }
 }
 
 run "additional_rulesets_bind_admins_by_default" {

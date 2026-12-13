@@ -105,7 +105,10 @@ variable "config" {
       # With "custom": the branch and tag name patterns allowed to deploy (fnmatch, as GitHub reads them).
       branch_patterns = optional(list(string), [])
       tag_patterns    = optional(list(string), [])
-      variables       = optional(map(string), {})
+      # GitHub logins whose approval a job waits for. The one who started the run may approve: a
+      # single maintainer reviews their own releases.
+      reviewers = optional(list(string), [])
+      variables = optional(map(string), {})
     })), {})
 
     # Repository-level deploy keys (SSH public keys for CI read access).

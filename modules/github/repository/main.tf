@@ -245,7 +245,22 @@ resource "github_repository_environment" "this" {
     }
   }
 
+  # Required reviewers: the API takes user IDs, the configuration logins.
+  dynamic "reviewers" {
+    for_each = length(each.value.reviewers) > 0 ? [1] : []
+    content {
+      users = [for login in each.value.reviewers : tonumber(data.github_user.reviewer[login].id)]
+    }
+  }
+  prevent_self_review = false
+
   depends_on = [github_repository.this]
+}
+
+data "github_user" "reviewer" {
+  for_each = toset(flatten([for env in values(var.config.environments) : env.reviewers]))
+
+  username = each.value
 }
 
 # The branches and tags a "custom" environment accepts.
