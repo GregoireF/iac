@@ -22,7 +22,8 @@ ARG USER_GID=1000
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# System packages, then mise from its GitHub release. The apt repository of mise keeps only the latest
+# System packages, with the Debian security fixes the base image does not have yet, then mise from its
+# GitHub release. The apt repository of mise keeps only the latest
 # version, so a pinned version comes from the release: its checksums are signed with the key of
 # https://mise.jdx.dev/gpg-key.pub, and the archive must match them.
 # hadolint ignore=DL3008,DL3003
@@ -30,6 +31,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
     rm -f /etc/apt/apt.conf.d/docker-clean \
  && apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends \
       bash-completion ca-certificates curl git gnupg jq less openssh-client python3 sudo unzip xz-utils \
  && arch="$(dpkg --print-architecture | sed 's/amd64/x64/')" \
