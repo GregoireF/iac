@@ -1,4 +1,3 @@
-| `app-token-keepalive.yml` | monthly, manual | Exchanges the App's refresh token so it never lapses; fails when the owner must authorize the App again ([Authorize the App](../how-to/authorize-the-app.md)) |
 # Workflows
 
 All workflows live in `.github/workflows/`. Every action is pinned by commit SHA, permissions are read-only
@@ -43,6 +42,7 @@ flowchart TB
 | `requests.yml` | issue opened, edited, labelled (owner only) | Validates a request form with `scripts/request.py`, comments the exact change, labels `request:ready` or `request:invalid` |
 | `commands.yml` | pull request labelled `run:*` (owner only) | Dispatches plans, the end-to-end run or every gate on the PR branch, then removes the label |
 | `stale.yml` | weekly, manual | Marks and closes inactive issues and pull requests |
+| `app-token-keepalive.yml` | monthly, manual | Exchanges the App's refresh token so it never lapses; fails when the owner must authorize the App again ([Authorize the App](../how-to/authorize-the-app.md)) |
 
 ## Conventions
 
