@@ -21,5 +21,6 @@ Short records of the decisions that shape the platform, in the format popularise
 | [0014](0014-dev-environment.md) | One development environment: a dev container built from `mise.toml` |
 | [0015](0015-fleet-topology.md) | Fleet topology: one repository per release identity |
 | [0016](0016-fleet-baseline.md) | Fleet baseline: what every repository has, and who writes it |
+| [0017](0017-documentation.md) | Documentation: Markdown in the repository, Pages for products, no wikis |
 
 New record: copy the closest one, number it, link it here.

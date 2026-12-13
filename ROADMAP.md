@@ -68,6 +68,7 @@ aims for; `1.0.0` is cut when every milestone up to it has met its exit criterio
   and tag protection; its floating major tag moves as an exception
 - [ ] refactor: addlicense generates its npm wrapper and WinGet manifests at release
 - [ ] chore: bioforge brought to the fleet norms, its dependency alerts fixed (ADR 0015)
+- [ ] docs: Pages sites for ship-it, kiwa and addlicense, built from their `docs/` (ADR 0017)
 - [ ] ci: `reuse lint` in every repository (REUSE.toml, as utils ADR 0017)
 - [ ] feat: profile README generated from the inventory between markers, the hand-written part kept
 - [ ] feat: `iac` uses ship-it, actionshelf, addlicense and kiwa itself
