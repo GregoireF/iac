@@ -55,6 +55,8 @@ locals {
       environments = {
         # Every apply runs in it (_tofu-apply.yml), from main only.
         github = { deployment_branch_policy = "protected" }
+        # Tags and publishes a merged release pull request (release.yml), once the owner approves.
+        release = { deployment_branch_policy = "protected", reviewers = ["GregoireF"] }
       }
     }
 
