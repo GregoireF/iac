@@ -29,25 +29,25 @@ lockfile = true          # mise.lock records the URL and checksum of every tool,
 # Security and workflow audits (ADR 0008)
 'aqua:aquasecurity/trivy' = '0.76.2'
 'aqua:rhysd/actionlint' = '1.7.12'
-'pipx:zizmor' = '1.32.0'
-'pipx:checkov' = '3.4.5'
+'pipx:zizmor' = { version = '1.32.0', python = '3.13.14' }
+'pipx:checkov' = { version = '3.4.5', python = '3.13.14' }
 # Containers (ADR 0014)
 'aqua:hadolint/hadolint' = '2.15.1'           # same pin as utils
 # Docs
 'aqua:crate-ci/typos' = '1.52.2'               # same pin as utils
 'aqua:lycheeverse/lychee' = '0.24.2'           # same pin as utils
 # Ansible (cluster bootstrap: k3d and Flux)
-'pipx:ansible-core' = '2.22.0'
-'pipx:ansible-lint' = '26.11.0'
+'pipx:ansible-core' = { version = '2.22.0', python = '3.13.14' }
+'pipx:ansible-lint' = { version = '26.11.0', python = '3.13.14' }
 # The maintainer's own tools (ADR 0006)
 'aqua:cli/cli' = '2.105.0'
 'github:GregoireF/ship-it' = '0.1.2'
 'github:GregoireF/kiwa' = '0.1.0'
 'github:GregoireF/addlicense' = '1.0.1'
-'pipx:copier' = '9.19.1'                       # templates (ADR 0009)
+'pipx:copier' = { version = '9.19.1', python = '3.13.14' } # templates (ADR 0009)
 # actionshelf joins once it is published (pre-alpha, not released yet)
 # Git hooks
-'pipx:pre-commit' = '4.7.0'
+'pipx:pre-commit' = { version = '4.7.0', python = '3.13.14' }
 # uv runs every pipx: tool above on this Python, the same way locally, in the dev container and in CI
 'aqua:astral-sh/uv' = '0.13.14'
 'core:python' = '3.13.14'                      # same pin as utils

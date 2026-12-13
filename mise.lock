@@ -1106,37 +1106,55 @@ provenance = "github-attestations"
 version = "2.22.0"
 backend = "pipx:ansible-core"
 specifiers = ["2.22.0"]
-uv = { path = ".mise/locks/pipx-ansible-core/2.22.0", digest = "sha256:f5604d41b343289b6aa958e618cfd92417615af5dfffbb637976903573b1b138" }
+uv = { path = ".mise/locks/pipx-ansible-core/2.22.0~6afe69b9", digest = "sha256:f603e2f624d7fac5be3bea11e0ed7d6bce19af855d2561d35797e2de09eb48a2" }
+
+[tools."pipx:ansible-core".options]
+python = "3.13.14"
 
 [[tools."pipx:ansible-lint"]]
 version = "26.11.0"
 backend = "pipx:ansible-lint"
 specifiers = ["26.11.0"]
-uv = { path = ".mise/locks/pipx-ansible-lint/26.11.0", digest = "sha256:8a837a4ccc0817ee52110e680a3dab4f93654907ebf446ff9b12f52cd3927a50" }
+uv = { path = ".mise/locks/pipx-ansible-lint/26.11.0~c96a1c5c", digest = "sha256:f06b91bb08d7d044054daadab43c8f7a0e6b55c8e90cbe69aab7288b5ab90488" }
+
+[tools."pipx:ansible-lint".options]
+python = "3.13.14"
 
 [[tools."pipx:checkov"]]
 version = "3.4.5"
 backend = "pipx:checkov"
 specifiers = ["3.4.5"]
-uv = { path = ".mise/locks/pipx-checkov/3.4.5", digest = "sha256:e947fa761d2a56ca3d1381ee6f7675d3b498b6e71d1b2fa3a528b477ae078375" }
+uv = { path = ".mise/locks/pipx-checkov/3.4.5~10e4e9d7", digest = "sha256:4758aa38988b52fa62f4e048368f6de59f738d73bfdc5e2a127b7d9ef2dd8cb8" }
+
+[tools."pipx:checkov".options]
+python = "3.13.14"
 
 [[tools."pipx:copier"]]
 version = "9.19.1"
 backend = "pipx:copier"
 specifiers = ["9.19.1"]
-uv = { path = ".mise/locks/pipx-copier/9.19.1", digest = "sha256:1b6ad84acc8d586a1d3093dec87c09c202bafeaabd596adc337434271a6bad2b" }
+uv = { path = ".mise/locks/pipx-copier/9.19.1~9f54a970", digest = "sha256:ca5983eebbdd286397a829059ee8496cbe8db7a5a13fb218e4f7f4fc85ba7a45" }
+
+[tools."pipx:copier".options]
+python = "3.13.14"
 
 [[tools."pipx:pre-commit"]]
 version = "4.7.0"
 backend = "pipx:pre-commit"
 specifiers = ["4.7.0"]
-uv = { path = ".mise/locks/pipx-pre-commit/4.7.0", digest = "sha256:ea08abdf121d4b56aa87e69f41a8f34914f642e4ff6021334e31df2c01512396" }
+uv = { path = ".mise/locks/pipx-pre-commit/4.7.0~99016293", digest = "sha256:31503b24fb80396426f35c069e30ea800fae0db3c5266d47a14abc18b4f5c0f3" }
+
+[tools."pipx:pre-commit".options]
+python = "3.13.14"
 
 [[tools."pipx:zizmor"]]
 version = "1.32.0"
 backend = "pipx:zizmor"
 specifiers = ["1.32.0"]
-uv = { path = ".mise/locks/pipx-zizmor/1.32.0", digest = "sha256:c23a2dbc8b7a0c58c7e5b9a5c0f9b453399115464d07347b15f85211d38f89b2" }
+uv = { path = ".mise/locks/pipx-zizmor/1.32.0~c7cc7cfa", digest = "sha256:5319d54e56ee876f534db4c9726d79e4fd57c2ce6b8b5974af3c86a39774fc4f" }
+
+[tools."pipx:zizmor".options]
+python = "3.13.14"
 
 [[tools.python]]
 version = "3.13.14"
