@@ -85,3 +85,18 @@ jobs:
             -F "content=@$RUNNER_TEMP/state.b64" \
             ${sha:+-f sha="$sha"} > /dev/null
           echo "state committed"
+
+      # The baseline (ADR 0016) wants private vulnerability reporting everywhere, and the GitHub provider
+      # has no attribute for it. The call is idempotent; it covers every repository the App can reach,
+      # except archives and forks.
+      - name: Enable private vulnerability reporting
+        if: inputs.stack == 'github' && steps.apply.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          gh api --paginate installation/repositories \
+            --jq '.repositories[] | select((.archived or .fork) | not) | .full_name' |
+            while read -r repo; do
+              gh api -X PUT "repos/${repo}/private-vulnerability-reporting" --silent
+              echo "private vulnerability reporting: ${repo}"
+            done
