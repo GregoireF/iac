@@ -36,7 +36,7 @@ flowchart TB
 | `dependency-review.yml` | pull request | Fails on new dependencies with known vulnerabilities (moderate and above) |
 | `tofu-github-plan.yml` | pull request (stack, policies, secrets), manual | Calls `_tofu-plan.yml`: `mise run plan github` (encrypted state, OPA rules on the saved plan), posted as a comment |
 | `tofu-github-apply.yml` | push to `main` (same paths), manual | Calls `_tofu-apply.yml` in the `tofu-state` concurrency group: one writer of the state, never cancelled |
-| `_tofu-plan.yml`, `_tofu-apply.yml` | `workflow_call` | Reusable plan and apply: App token per job, `SOPS_AGE_KEY`; the apply commits the encrypted state to `tfstate` through the API (signed) |
+| `_tofu-plan.yml`, `_tofu-apply.yml` | `workflow_call` | Reusable plan and apply: App token per job, `SOPS_AGE_KEY`; the apply commits the encrypted state to `tfstate` through the API (signed), then turns on private vulnerability reporting on every repository that is not an archive or a fork |
 | `k8s-e2e.yml` | pull request, push (kubernetes, ansible), manual | k3d cluster and Flux through `ansible/playbooks/cluster.yml`, waits for every Kustomization |
 | `scorecard.yml` | push, weekly, manual | OpenSSF Scorecard, results in the Security tab |
 | `requests.yml` | issue opened, edited, labelled (owner only) | Validates a request form with `scripts/request.py`, comments the exact change, labels `request:ready` or `request:invalid` |
