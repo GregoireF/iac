@@ -31,6 +31,7 @@ lockfile = true          # mise.lock records the URL and checksum of every tool,
 # Security and workflow audits (ADR 0008)
 'go:github.com/aquasecurity/trivy/cmd/trivy' = '0.77.0'
 'go:github.com/rhysd/actionlint/cmd/actionlint' = '1.7.12'
+'go:golang.org/x/vuln/cmd/govulncheck' = '1.11.0'  # what the Go tools really call (audit:go)
 'pipx:zizmor' = { version = '1.33.1', python = '3.13.18' }
 'pipx:checkov' = { version = '3.4.14', python = '3.13.18' }
 # Containers (ADR 0014)
@@ -119,6 +120,50 @@ run = ['actionlint', 'zizmor --min-severity medium .github/workflows']
 [tasks.security]
 description = 'Trivy and Checkov on the infrastructure code'
 run = ['trivy config --severity HIGH,CRITICAL --exit-code 1 --quiet .', 'checkov -d . --framework terraform --compact --quiet']
+
+[tasks.'audit:go']
+description = 'govulncheck on every Go binary of the installed tools: only the vulnerabilities they call, as SARIF'
+usage = 'arg "<sarif>" default="govulncheck.sarif"'
+run = '''
+set -euo pipefail
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+# Every executable of the current tools that Go built; the list goes next to the SARIF, for Trivy to skip.
+for dir in $(mise ls --current --json | jq -r '.[][].install_path' | sort -u); do
+  find "$dir" -type f -perm -u+x
+done | while read -r bin; do
+  go version "$bin" 2>/dev/null | grep -q ": go1" || continue
+  if ! govulncheck -mode=binary -format json "$bin" > "$work/one" 2> "$work/err"; then
+    echo "govulncheck could not read $bin: $(cat "$work/err")" >&2
+    continue
+  fi
+  echo "$bin" >> "$work/binaries"
+  jq -c --arg bin "$bin" '
+    (.osv // empty | {osv: {id, summary, aliases}}),
+    (.finding // empty | select(.trace[0].function)
+      | {finding: {bin: $bin, id: .osv, fixed: .fixed_version, module: .trace[0].module}})' "$work/one" >> "$work/stream"
+done
+cp "$work/binaries" "${usage_sarif%.sarif}.binaries"
+touch "$work/stream"
+jq -s '
+  ([.[].osv // empty] | unique_by(.id)) as $osv
+  | ([.[].finding // empty] | unique_by([.bin, .id])) as $found
+  | ($found | map(.id) | unique) as $ids
+  | {version: "2.1.0",
+     "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+     runs: [{
+       tool: {driver: {name: "govulncheck", informationUri: "https://go.dev/security/vuln",
+         rules: [$osv[] | select(.id as $i | $ids | index($i)) | {
+           id, shortDescription: {text: (.summary // .id)},
+           helpUri: "https://pkg.go.dev/vuln/\(.id)",
+           properties: {tags: (["security"] + (.aliases // []))}}]}},
+       results: [$found[] | {
+         ruleId: .id, level: "warning",
+         message: {text: "\(.bin | split("/") | last) calls vulnerable code of \(.module)\(if .fixed then ", fixed in \(.fixed)" else "" end)"},
+         locations: [{physicalLocation: {artifactLocation: {uri: (.bin | ltrimstr("/"))}, region: {startLine: 1}}}]}]}]}
+' "$work/stream" > "$usage_sarif"
+echo "govulncheck: $(jq '.runs[0].results | length' "$usage_sarif") called vulnerabilities in $(wc -l < "$work/binaries") Go binaries"
+'''
 
 [tasks.'docker:lint']
 description = 'hadolint and the BuildKit checks on the dev container Dockerfile'

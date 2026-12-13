@@ -631,6 +631,11 @@ version = "0.8.0"
 backend = "go:github.com/yannh/kubeconform/cmd/kubeconform"
 specifiers = ["0.8.0"]
 
+[[tools."go:golang.org/x/vuln/cmd/govulncheck"]]
+version = "1.11.0"
+backend = "go:golang.org/x/vuln/cmd/govulncheck"
+specifiers = ["1.11.0"]
+
 [[tools."go:helm.sh/helm/v4/cmd/helm"]]
 version = "4.3.3"
 backend = "go:helm.sh/helm/v4/cmd/helm"

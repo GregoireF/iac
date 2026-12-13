@@ -55,3 +55,6 @@ modules/**/.terraform.lock.hcl
 terraform/*/plan.json
 # Decrypted SOPS files
 *.dec.yaml
+# mise run audit:go
+govulncheck*.sarif
+govulncheck*.binaries
