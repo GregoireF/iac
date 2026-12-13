@@ -17,4 +17,4 @@
 ## Commands
 
 Add a label to run a command on this branch (owner only, the label removes itself):
-`run:plan` OpenTofu plans posted here · `run:e2e` k3d and Flux end to end · `run:check` every gate.
+`run:plan` OpenTofu plans posted here · `run:e2e` k3d and Flux end to end · `run:check` every gate · `run:release` the release pull request, from `main`.

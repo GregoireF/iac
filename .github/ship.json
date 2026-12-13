@@ -22,6 +22,7 @@
         "k8s",
         "module",
         "policy",
+        "release",
         "secrets",
         "state"
       ]

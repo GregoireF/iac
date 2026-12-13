@@ -16,7 +16,7 @@ There is no operator script. Every operation is one of four things:
 |---|---|---|
 | **A change to the code** | a pull request on `iac`; the plan is posted, policies run, the merge applies | add `repositories/<name>.yaml`; `sops edit secrets/github.sops.yaml` |
 | **A self-service request** | an issue form; a workflow validates it, then the platform's GitHub App opens the pull request with the plan; the owner merges | new project, archive, decommission, release the module |
-| **An owner command** | a `run:*` label on a pull request (only users with triage rights can add one) | `run:plan`, `run:e2e`, `run:check` |
+| **An owner command** | a `run:*` label on a pull request (only users with triage rights can add one) | `run:plan`, `run:e2e`, `run:check`, `run:release` |
 | **A scheduled workflow** | Actions on a cron | drift, conformance, updates, credential expiry, weekly health issue |
 
 Locally, `mise run <task>` runs checks only; the few acts that only a person can do use the standard tool
