@@ -36,12 +36,13 @@ flowchart TB
 | `dependency-review.yml` | pull request | Fails on new dependencies with known vulnerabilities (moderate and above) |
 | `tofu-github-plan.yml` | pull request (stack, policies, secrets), manual | Calls `_tofu-plan.yml`: `mise run plan github` (encrypted state, OPA rules on the saved plan), posted as a comment |
 | `tofu-github-apply.yml` | push to `main` (same paths), manual | Calls `_tofu-apply.yml` in the `tofu-state` concurrency group: one writer of the state, never cancelled |
-| `_tofu-plan.yml`, `_tofu-apply.yml` | `workflow_call` | Reusable plan and apply: App token per job, `SOPS_AGE_KEY`; the apply commits the encrypted state to `tfstate` through the API (signed), then turns on private vulnerability reporting on every repository that is not an archive or a fork |
+| `_tofu-plan.yml`, `_tofu-apply.yml` | `workflow_call` | Reusable plan and apply: App token per job, `SOPS_AGE_KEY`; the apply also takes the App's user access token, which creating a repository needs; the apply commits the encrypted state to `tfstate` through the API (signed), then turns on private vulnerability reporting on every repository that is not an archive or a fork |
 | `k8s-e2e.yml` | pull request, push (kubernetes, ansible), manual | k3d cluster and Flux through `ansible/playbooks/cluster.yml`, waits for every Kustomization |
 | `scorecard.yml` | push, weekly, manual | OpenSSF Scorecard, results in the Security tab |
 | `requests.yml` | issue opened, edited, labelled (owner only) | Validates a request form with `scripts/request.py`, comments the exact change, labels `request:ready` or `request:invalid` |
 | `commands.yml` | pull request labelled `run:*` (owner only) | Dispatches plans, the end-to-end run or every gate on the PR branch, then removes the label |
 | `stale.yml` | weekly, manual | Marks and closes inactive issues and pull requests |
+| `app-token-keepalive.yml` | monthly, manual | Exchanges the App's refresh token so it never lapses; fails when the owner must authorize the App again ([Authorize the App](../how-to/authorize-the-app.md)) |
 
 ## Conventions
 
