@@ -49,6 +49,15 @@ run "repository_name_matches_input" {
   }
 }
 
+run "created_with_an_initial_commit" {
+  command = plan
+
+  assert {
+    condition     = github_repository.this.auto_init == true
+    error_message = "a new repository must start with an initial commit, so its ruleset protects it at once"
+  }
+}
+
 run "not_a_template_by_default" {
   command = plan
 
