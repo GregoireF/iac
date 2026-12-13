@@ -27,3 +27,11 @@ jobs:
       - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
         with:
           fail-on-severity: moderate
+          # Accepted risks, pinned by checkov itself (even its latest release). checkov is a CI
+          # scanner that reads only this repository's files; on a fork's pull request it runs
+          # with a read-only token and no secret:
+          # - GHSA-wj6h-64fc-37mp: ecdsa timing attack, no upstream fix; checkov signs nothing here
+          # - GHSA-89v8-rhwq-hf77, GHSA-9w56-46f6-3qhx: asteval sandbox escapes, reachable only
+          #   through the files checkov scans
+          # Drop an entry when checkov moves past the version.
+          allow-ghsas: GHSA-wj6h-64fc-37mp, GHSA-89v8-rhwq-hf77, GHSA-9w56-46f6-3qhx
