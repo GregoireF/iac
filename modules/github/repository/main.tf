@@ -24,6 +24,11 @@ resource "github_repository" "this" {
 
   topics = var.config.topics
 
+  # A new repository starts with GitHub's signed initial commit, so its default branch and its
+  # ruleset exist from the first apply: the content then arrives through a pull request, with no
+  # unprotected window. Adopted repositories keep their history (ignore_changes below).
+  auto_init = true
+
   archived = var.config.archived
 
   # Secret scanning and push protection: a secret is refused at push time, not reported afterwards

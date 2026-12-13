@@ -58,7 +58,9 @@ flowchart LR
    which refuse a repository deletion or a public repository without vulnerability alerts
    ([Policies](../reference/policies.md)).
 4. Merge when the plan shows only the expected creations. `tofu-github-apply` applies that checked plan.
-5. In the new repository, run `ship sync` for its labels.
+   The repository starts with GitHub's signed initial commit, so its ruleset protects `main` at once.
+5. Bring its content through a pull request: the Copier template, then `actionshelf sync` for the
+   workflows, then `ship sync` for the labels.
 
 ## Import an existing repository
 
