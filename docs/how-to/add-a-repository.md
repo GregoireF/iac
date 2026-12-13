@@ -9,20 +9,27 @@ the repository's `.github/ship.json` through `ship sync`, and its files from act
 
 The usual way is the self-service form ([Self-service](self-service.md)): it writes this entry for you.
 
+The account is a personal one, and a GitHub App cannot create a repository there: `POST /user/repos`
+refuses an installation token (with a misleading `403 Rate Limit Exceeded`). So the owner creates the empty
+repository, and the pull request adopts it with an `import` block; everything else stays in code.
+
 ```mermaid
 flowchart LR
-  edit["Edit locals.tf"] --> check["mise run check"]
+  create["Owner: gh repo create<br/>(empty)"] --> edit["Edit locals.tf<br/>+ import block"]
+  edit --> check["mise run check"]
   check --> pr["Pull request"]
   pr --> plan["tofu-github-plan<br/>plan and policy check posted"]
   plan --> review{"Plan as expected?"}
   review -- yes --> merge["Merge to main"]
   review -- no --> edit
-  merge --> apply["tofu-github-apply<br/>repository created"]
+  merge --> apply["tofu-github-apply<br/>repository adopted and configured"]
 ```
 
 ## Steps
 
-1. Add an entry to `local.repositories` in `terraform/github/locals.tf`. It needs a reason from
+1. Create the empty repository with the owner's own token (no README, licence or `.gitignore`):
+   `gh repo create GregoireF/my-new-repo --public`. Its settings come from the next steps.
+2. Add an entry to `local.repositories` in `terraform/github/locals.tf`. It needs a reason from
    [ADR 0015](../adr/0015-fleet-topology.md):
 
    ```hcl
@@ -53,14 +60,24 @@ flowchart LR
    The baseline of [ADR 0016](../adr/0016-fleet-baseline.md) comes from the module's defaults: signed,
    linear default branch, protected tags, pull requests only, no bypass.
 
-2. Check locally: `mise run check`, then `mise run plan` to see the plan and its policy check.
-3. Open a pull request. The `tofu-github-plan` workflow posts the plan and the result of the OPA rules,
+3. Add an `import` block in `terraform/github/imports.tf`, so the plan adopts the repository:
+
+   ```hcl
+   import {
+     to = module.repository["my-new-repo"].github_repository.this
+     id = "my-new-repo"
+   }
+   ```
+
+4. Check locally: `mise run check`, then `mise run plan` to see the plan and its policy check.
+5. Open a pull request. The `tofu-github-plan` workflow posts the plan and the result of the OPA rules,
    which refuse a repository deletion or a public repository without vulnerability alerts
    ([Policies](../reference/policies.md)).
-4. Merge when the plan shows only the expected creations. `tofu-github-apply` applies that checked plan.
-5. In the new repository, run `ship sync` for its labels.
+6. Merge when the plan shows the import and only the expected creations. `tofu-github-apply` applies that
+   checked plan. A later pull request removes the `import` block.
+7. In the new repository, run `ship sync` for its labels.
 
 ## Import an existing repository
 
-Add the same entry, plus an `import` block in `terraform/github/imports.tf`, so the plan adopts the
-repository instead of creating it. Remove the block after the first apply.
+The same steps without the first one: the entry and its `import` block adopt the repository as it is, and
+the first apply brings it to the baseline.
