@@ -16,6 +16,10 @@ on:
         required: true
       IAC_APP_PRIVATE_KEY:
         required: true
+      IAC_APP_CLIENT_SECRET:
+        required: true
+      IAC_APP_REFRESH_TOKEN:
+        required: true
 
 permissions: {}
 
@@ -56,11 +60,21 @@ jobs:
           private-key: ${{ secrets.IAC_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
 
+      # Creating a repository in a personal account needs a user token: the App acts as the owner,
+      # with no more than the App's own permissions (ADR 0005).
+      - uses: ./.github/actions/app-user-token
+        id: user
+        with:
+          client-id: ${{ vars.IAC_APP_CLIENT_ID }}
+          client-secret: ${{ secrets.IAC_APP_CLIENT_SECRET }}
+          refresh-token: ${{ secrets.IAC_APP_REFRESH_TOKEN }}
+          installation-token: ${{ steps.app.outputs.token }}
+
       - name: Apply
         id: apply
         env:
           STACK: ${{ inputs.stack }}
-          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.user.outputs.token }}
           SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
         run: mise run apply "$STACK"
 

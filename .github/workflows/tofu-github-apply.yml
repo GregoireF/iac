@@ -27,3 +27,5 @@ jobs:
     secrets:
       SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
       IAC_APP_PRIVATE_KEY: ${{ secrets.IAC_APP_PRIVATE_KEY }}
+      IAC_APP_CLIENT_SECRET: ${{ secrets.IAC_APP_CLIENT_SECRET }}
+      IAC_APP_REFRESH_TOKEN: ${{ secrets.IAC_APP_REFRESH_TOKEN }}

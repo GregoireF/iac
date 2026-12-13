@@ -23,6 +23,7 @@ quadrantChart
 - [Use the self-service forms and commands](how-to/self-service.md)
 - [Add a GitHub repository](how-to/add-a-repository.md)
 - [Switch over to the new iac](how-to/switch-over.md)
+- [Authorize the App to act as the owner](how-to/authorize-the-app.md)
 - [Change Kubernetes manifests](how-to/change-kubernetes-manifests.md)
 - [Handle dependency updates](how-to/update-dependencies.md)
 - [Add a provider stack](how-to/add-a-provider-stack.md)

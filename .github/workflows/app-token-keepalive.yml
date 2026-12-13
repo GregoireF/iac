@@ -1,0 +1,47 @@
+name: app token · keepalive
+
+# The App's refresh token lives six months after its last use. A monthly exchange keeps it alive when
+# no apply runs, and fails loudly as soon as the authorization is lost (ADR 0005).
+
+on:
+  schedule:
+    - cron: "17 6 1 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+# Shares the state's group: an apply and a keepalive never spend the same refresh token.
+concurrency:
+  group: tofu-state
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: github
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/actions
+
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app
+        with:
+          client-id: ${{ vars.IAC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.IAC_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          # Only what the keepalive does: write the new refresh token to this repository's secret.
+          repositories: ${{ github.event.repository.name }}
+          permission-secrets: write
+
+      - uses: ./.github/actions/app-user-token
+        with:
+          client-id: ${{ vars.IAC_APP_CLIENT_ID }}
+          client-secret: ${{ secrets.IAC_APP_CLIENT_SECRET }}
+          refresh-token: ${{ secrets.IAC_APP_REFRESH_TOKEN }}
+          installation-token: ${{ steps.app.outputs.token }}

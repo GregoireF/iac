@@ -1,0 +1,55 @@
+name: App user token
+description: >-
+  Exchanges the gregoiref-iac App's refresh token for an eight-hour user access token, the only kind of
+  App token that may create a repository in a personal account (ADR 0005). GitHub rotates the refresh
+  token on every use, so the new one is written back to its secret before anything else runs.
+
+inputs:
+  client-id:
+    description: The App's client ID
+    required: true
+  client-secret:
+    description: The App's client secret
+    required: true
+  refresh-token:
+    description: The current refresh token
+    required: true
+  installation-token:
+    description: An App installation token allowed to write this repository's secrets
+    required: true
+
+outputs:
+  token:
+    description: The user access token, masked
+    value: ${{ steps.exchange.outputs.token }}
+
+runs:
+  using: composite
+  steps:
+    - id: exchange
+      shell: bash
+      env:
+        CLIENT_ID: ${{ inputs.client-id }}
+        CLIENT_SECRET: ${{ inputs.client-secret }}
+        REFRESH_TOKEN: ${{ inputs.refresh-token }}
+        GH_TOKEN: ${{ inputs.installation-token }}
+        REPO: ${{ github.repository }}
+      run: |
+        set -euo pipefail
+        response="$(curl -fsS -X POST https://github.com/login/oauth/access_token \
+          -H 'Accept: application/json' \
+          --data-urlencode "client_id=${CLIENT_ID}" \
+          --data-urlencode "client_secret=${CLIENT_SECRET}" \
+          --data-urlencode "grant_type=refresh_token" \
+          --data-urlencode "refresh_token=${REFRESH_TOKEN}")"
+        access="$(jq -r '.access_token // empty' <<<"${response}")"
+        refresh="$(jq -r '.refresh_token // empty' <<<"${response}")"
+        if [ -z "${access}" ] || [ -z "${refresh}" ]; then
+          echo "::error::the refresh token was refused ($(jq -r '.error // "no error code"' <<<"${response}")): authorize the App again, see docs/how-to/authorize-the-app.md"
+          exit 1
+        fi
+        echo "::add-mask::${access}"
+        echo "::add-mask::${refresh}"
+        # Written back first: the old refresh token is already spent.
+        printf '%s' "${refresh}" | gh secret set IAC_APP_REFRESH_TOKEN --repo "${REPO}"
+        echo "token=${access}" >> "${GITHUB_OUTPUT}"
