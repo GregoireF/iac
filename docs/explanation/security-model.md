@@ -28,6 +28,19 @@ flowchart LR
 | Cluster | Pod Security labels on every namespace (`restricted` for apps); pinned chart sources | Kyverno |
 | Posture | OpenSSF Scorecard on every push and weekly | `scorecard.yml` |
 
+## What Scorecard keeps flagging
+
+Five Scorecard checks stay below 10, and the repository cannot raise them by itself. Their alerts stay open
+on purpose: each one is a fact about the project, not a defect to fix.
+
+| Check | Why it stays | What would change it |
+|---|---|---|
+| Code-Review | One maintainer: no change has a second approver | A second maintainer |
+| Branch-Protection | Required approvals, code owner review and last-push approval need a second person; with admin bypass off they would block every merge | A second maintainer. Requiring up-to-date branches is possible, at the cost of a rebase of every open Renovate pull request after each merge: the owner's call |
+| Maintained | The repository is younger than 90 days | Time: it clears itself on 12 March 2027 |
+| Fuzzing | No code of the kinds Scorecard fuzzes (Go, Python, C, Rust libraries): HCL, Rego and YAML are checked by `tofu test`, `opa test` and the policies instead | Nothing to fuzz |
+| CII-Best-Practices | The OpenSSF Best Practices badge is a self-assessment that only the owner can file | The owner registers the project at bestpractices.dev |
+
 ## Planned
 
 | Phase | Control |
