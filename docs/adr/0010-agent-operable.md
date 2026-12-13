@@ -1,6 +1,6 @@
 # ADR 0010 — An agent-operable platform, with guardrails that are tested
 
-- Status: accepted (2026-12-10)
+- Status: accepted (2026-12-10), amended (2026-12-13: one shared sandbox repository)
 
 ## Context
 
@@ -16,8 +16,9 @@ maintainer, and be unable to do what only the maintainer may do.
   of a publication.
 - **Authority stays with GitHub**: rulesets, required checks and the single-human-author rule bind agents
   even when they have a shell.
-- **Tested**: a CI job plays an agent session against the sandbox repositories (`ship-it-sandbox`,
-  `actionshelf-sandbox`) and asserts that a forbidden action is refused.
+- **Tested**: a CI job plays an agent session against `GregoireF/sandbox`, the single disposable target
+  of every tool's live tests ([ADR 0015](0015-fleet-topology.md)), and asserts that a forbidden action is
+  refused.
 
 ## Consequences
 
