@@ -100,10 +100,11 @@ jobs:
             ${sha:+-f sha="$sha"} > /dev/null
           echo "state committed"
 
-      # The baseline (ADR 0016) wants private vulnerability reporting everywhere, and the GitHub provider
-      # has no attribute for it. The call is idempotent; it covers every repository the App can reach,
-      # except archives and forks.
-      - name: Enable private vulnerability reporting
+      # The baseline (ADR 0016) wants private vulnerability reporting and immutable releases everywhere,
+      # and the GitHub provider has no attribute for either. The calls are idempotent; they cover every
+      # repository the App can reach, except archives and forks. A release workflow must therefore
+      # publish a release with all its files at once, or as a draft completed before it is published.
+      - name: Settings the provider cannot declare
         if: inputs.stack == 'github' && steps.apply.outcome == 'success'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
@@ -112,5 +113,6 @@ jobs:
             --jq '.repositories[] | select((.archived or .fork) | not) | .full_name' |
             while read -r repo; do
               gh api -X PUT "repos/${repo}/private-vulnerability-reporting" --silent
-              echo "private vulnerability reporting: ${repo}"
+              gh api -X PUT "repos/${repo}/immutable-releases" --silent
+              echo "private vulnerability reporting, immutable releases: ${repo}"
             done

@@ -25,7 +25,7 @@ checked by the tools of [ADR 0006](0006-fleet-conventions.md); nothing in it is 
 | Merge | squash only; title = pull request title (written by ship-it), body = commit messages; auto-merge on; branch deleted after merge |
 | Default branch ruleset | pull request required (0 approvals), required check `gate`, signed commits, linear history, no deletion, no force push, **no bypass** |
 | Tag ruleset | tags can be created, never updated or deleted |
-| Releases | immutable releases (restapi provider until the github provider supports them) |
+| Releases | immutable releases, set by the same apply step; a release is published with all its files, or completed as a draft first |
 | Security | vulnerability alerts, Dependabot security updates, secret scanning with push protection, private vulnerability reporting (a step of the apply workflow: the provider has no attribute for it), web commit sign-off |
 | Features | issues on; wiki, projects and discussions off: one maintainer answers in one place |
 | Metadata | description, homepage when there is a site, at least three topics, licence detected by GitHub |
