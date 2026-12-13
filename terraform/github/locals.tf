@@ -30,8 +30,8 @@ locals {
     }
 
     iac = {
-      description            = "Platform as code for one maintainer: OpenTofu governs GitHub, Flux the cluster, OPA and Kyverno gate every change."
-      topics                 = ["opentofu", "iac", "gitops", "flux", "platform-engineering", "policy-as-code", "sops", "github-actions"]
+      description            = "One-maintainer platform as code: OpenTofu governs every GitHub repository, Flux reconciles Kubernetes, OPA and Kyverno gate each change. Encrypted state in Git, zero cost, every claim proven in CI."
+      topics                 = ["opentofu", "infrastructure-as-code", "iac", "platform-engineering", "gitops", "flux", "kubernetes", "k3d", "policy-as-code", "opa", "kyverno", "sops", "age", "github-actions", "github-app", "devcontainer", "mise", "supply-chain-security", "openssf-scorecard", "self-service"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
