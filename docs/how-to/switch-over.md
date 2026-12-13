@@ -21,11 +21,11 @@ flowchart LR
 
 ```sh
 umask 077 && mkdir -p ~/.config/sops/age
-age-keygen -o ~/.config/sops/age/keys.txt    # the owner key, where sops looks by default: back it up offline
-age-keygen -o ~/.config/sops/age/ci.agekey   # the CI key: it becomes the SOPS_AGE_KEY secret in step 4
+rage-keygen --pq=false -o ~/.config/sops/age/keys.txt    # the owner key, where sops looks by default: back it up offline
+rage-keygen --pq=false -o ~/.config/sops/age/ci.agekey   # the CI key: it becomes the SOPS_AGE_KEY secret in step 4
 ```
 
-The two public keys (`age1…`, printed by `age-keygen -y`) go in `.sops.yaml`. A public key is not a
+The two public keys (`age1…`, printed by `rage-keygen -y`) go in `.sops.yaml`. A public key is not a
 secret.
 
 ## 2. Write the SOPS files

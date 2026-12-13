@@ -21,7 +21,7 @@
    them back through the GitHub API, which signs the commit (`tfstate` only).
 4. **Locking**: one Actions `concurrency` group, `tofu-state`, shared by every job that writes state. After
    publication, applies run in CI only; locally, plans only.
-5. **Apply what was reviewed**: CI saves the encrypted plan, checks it with Conftest ([ADR 0007](0007-policy-as-code.md)),
+5. **Apply what was reviewed**: CI saves the encrypted plan, checks it with OPA ([ADR 0007](0007-policy-as-code.md)),
    and applies that exact plan file.
 6. **Rotation**: a new passphrase is added as the primary key with the old one as `fallback`; one apply
    re-encrypts, then the fallback is removed.

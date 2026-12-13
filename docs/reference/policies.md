@@ -6,7 +6,7 @@ They still hold if a module or a chart loses its own protections.
 ```mermaid
 flowchart LR
   subgraph tofu["OpenTofu"]
-    plan["tofu plan -out"] --> json["tofu show -json"] --> opa{"OPA / Conftest<br/>policies/opentofu"}
+    plan["tofu plan -out"] --> json["tofu show -json"] --> opa{"OPA (opa eval)<br/>policies/opentofu"}
   end
   subgraph k8s["Kubernetes"]
     kust["kubectl kustomize<br/>(overlays)"] --> kc{"kubeconform<br/>schemas + Flux CRDs"} --> ky{"Kyverno CLI<br/>policies/kubernetes"}
@@ -17,7 +17,7 @@ flowchart LR
 
 ## OpenTofu — `policies/opentofu/github.rego`
 
-Rego v1, package `main` (the Conftest default), evaluated on the JSON plan.
+Rego v1, package `main`, evaluated on the JSON plan.
 
 | Rule | Level | Refuses / reports |
 |---|---|---|
@@ -28,7 +28,7 @@ Rego v1, package `main` (the Conftest default), evaluated on the JSON plan.
 Tested by `policies/opentofu/github_test.rego` (8 cases): `mise run policy`, CI `ci.yml`.
 
 They run on every real plan: `mise run plan` saves the plan, renders it with `tofu show -json` and runs
-`conftest test` on it, locally, in the plan posted on each pull request and in the apply job, which applies
+`opa eval` on it (each `warn` shown, any `deny` fails), locally, in the plan posted on each pull request and in the apply job, which applies
 only the plan file it checked.
 
 ## Kubernetes — `policies/kubernetes/baseline.yaml`

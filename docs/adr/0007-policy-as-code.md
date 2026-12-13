@@ -9,7 +9,8 @@ instead of applying what was reviewed.
 
 ## Decision
 
-- CI runs `tofu plan -out`, converts it with `tofu show -json`, and runs **Conftest** on it. A `deny` blocks
+- CI runs `tofu plan -out`, converts it with `tofu show -json`, and evaluates the policies on it with **OPA** (`opa eval`; Conftest until 2026-12, a wrapper
+  that only added Go dependencies). A `deny` blocks
   the apply; a `warn` is posted in the pull request.
 - Rules (`policies/opentofu`, Rego v1, each with tests):
   - a `github_repository` is destroyed only when `decommissioned.yaml` records it with its backup release
