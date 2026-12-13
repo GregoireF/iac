@@ -56,6 +56,7 @@ Add a label to a pull request; the label removes itself once the runs are dispat
 | `run:plan` | OpenTofu plans of every stack, posted on the pull request |
 | `run:e2e` | `k8s-e2e.yml`: k3d and Flux end to end |
 | `run:check` | `ci.yml` and `zizmor.yml` |
+| `run:release` | `release.yml` on `main`: opens or refreshes the release pull request ([Release iac](release.md)) |
 
 Labels rather than `/commands` in comments: only a privileged user can add a label, and `pull_request`
 is a safe trigger, whereas zizmor flags `issue_comment` as a dangerous one

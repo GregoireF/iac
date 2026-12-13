@@ -26,6 +26,7 @@ quadrantChart
 - [Authorize the App to act as the owner](how-to/authorize-the-app.md)
 - [Change Kubernetes manifests](how-to/change-kubernetes-manifests.md)
 - [Handle dependency updates](how-to/update-dependencies.md)
+- [Release iac](how-to/release.md)
 - [Add a provider stack](how-to/add-a-provider-stack.md)
 - [Troubleshooting](how-to/troubleshooting.md)
 

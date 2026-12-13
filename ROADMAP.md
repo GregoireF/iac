@@ -45,7 +45,7 @@ aims for; `1.0.0` is cut when every milestone up to it has met its exit criterio
 
 ## v0.3.0: Releases and delivery
 
-- [ ] feat: iac releases through ship-it, on a `run:release` label or a manual run: the plan proposes the
+- [x] feat: iac releases through ship-it, on a `run:release` label or a manual run: the plan proposes the
   version and the notes, the `release` environment waits for the owner, the tag and the release follow
 - [ ] feat: deployments pruned by a shared actionshelf workflow on iac, ship-it, kiwa, homebrew-tap and
   telly: the last deployments of each environment are kept

@@ -1,0 +1,219 @@
+# Releases of iac, in two steps (docs/how-to/release.md):
+#   1. A manual run on main, or the `run:release` label on any pull request (commands.yml), asks ship-it
+#      for the next version and its notes (`ship release plan`) and opens the release pull request
+#      "chore(release): vX.Y.Z", which writes them into CHANGELOG.md. The App commits through the API,
+#      so the commit is signed by GitHub, and its pull request runs the required checks.
+#   2. Its merge pushes CHANGELOG.md to main: the `release` environment waits for the owner, then the
+#      tag and the GitHub release are created with the notes of CHANGELOG.md. Releases are immutable
+#      (ADR 0016): the release stays a draft until every file is attached, then it is published.
+name: release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [CHANGELOG.md]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  MISE_VERSION: "2026.12.6" # renovate: datasource=github-releases depName=jdx/mise
+
+jobs:
+  pull-request:
+    name: release pull request
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # every tag: the plan starts from the last release
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # mise's github backend: authenticated, higher rate limit
+        with:
+          version: ${{ env.MISE_VERSION }}
+          cache: false
+          install_args: github:GregoireF/ship-it
+
+      - name: Plan the release
+        id: plan
+        run: |
+          set -uo pipefail
+          if ! ship release plan --json > "$RUNNER_TEMP/plan.json" 2> "$RUNNER_TEMP/plan.err"; then
+            cat "$RUNNER_TEMP/plan.err" >&2
+            if grep -q SHIP-E1108 "$RUNNER_TEMP/plan.err"; then
+              echo "Nothing to release: no commit since the last tag calls for a release." >> "$GITHUB_STEP_SUMMARY"
+              echo "release=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            exit 1
+          fi
+          echo "release=true" >> "$GITHUB_OUTPUT"
+          echo "tag=$(jq -r .tag "$RUNNER_TEMP/plan.json")" >> "$GITHUB_OUTPUT"
+
+      # Keep a Changelog 1.1.0: the new section goes under [Unreleased], which is left empty (notes
+      # come from the commits or changelog.d/), and the comparison links follow.
+      - name: Write the changelog
+        if: steps.plan.outputs.release == 'true'
+        env:
+          URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          plan="$RUNNER_TEMP/plan.json"
+          version="$(jq -r .version "$plan")"
+          tag="$(jq -r .tag "$plan")"
+          last="$(jq -r '.last // empty' "$plan")"
+          jq -r .notes "$plan" > "$RUNNER_TEMP/notes.md"
+          if [ ! -f CHANGELOG.md ]; then
+            cat > CHANGELOG.md <<'EOF'
+          # Changelog
+
+          All notable changes to iac are documented in this file. The format is based on
+          [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and iac adheres to
+          [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+          ## [Unreleased]
+          EOF
+          fi
+          grep -q '^## \[Unreleased\]' CHANGELOG.md || { echo "::error::CHANGELOG.md has no [Unreleased] section"; exit 1; }
+          if grep -qF "## [$version]" CHANGELOG.md; then echo "::error::CHANGELOG.md already has $version"; exit 1; fi
+          if [ -n "$last" ]; then link="$URL/compare/$last...$tag"; else link="$URL/releases/tag/$tag"; fi
+          awk -v ver="$version" -v date="$(date -u +%F)" -v notes="$RUNNER_TEMP/notes.md" \
+            -v unreleased="[unreleased]: $URL/compare/$tag...HEAD" -v vlink="[$version]: $link" '
+            /^## \[Unreleased\]/ {
+              print; print ""; print "## [" ver "] - " date; print ""
+              while ((getline line < notes) > 0) print line
+              print ""; skip = 1; next
+            }
+            skip && (/^## \[/ || /^\[[^]]+\]: /) { skip = 0 }
+            skip { next }
+            tolower($0) ~ /^\[unreleased\]: / { next }
+            /^\[[0-9]+\.[0-9]+\.[0-9]+[^]]*\]: / && !linked { print unreleased; print vlink; linked = 1 }
+            { print }
+            END { if (!linked) { print unreleased; print vlink } }
+          ' CHANGELOG.md > "$RUNNER_TEMP/CHANGELOG.md"
+          {
+            echo "Merging this pull request releases \`$tag\`: the \`release\` environment waits for the"
+            echo "owner, then the tag and the GitHub release are created with these notes."
+            echo
+            cat "$RUNNER_TEMP/notes.md"
+          } > "$RUNNER_TEMP/body.md"
+
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        if: steps.plan.outputs.release == 'true'
+        id: app
+        with:
+          client-id: ${{ vars.IAC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.IAC_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      # One commit through the contents API, on a branch reset to this main: GitHub signs it, and a
+      # second run replaces the first one's changelog instead of stacking on it.
+      - name: Open the release pull request
+        if: steps.plan.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          set -euo pipefail
+          branch="release/$TAG"
+          if gh api "repos/$REPO/git/ref/heads/$branch" > /dev/null 2>&1; then
+            gh api -X PATCH "repos/$REPO/git/refs/heads/$branch" -f sha="$GITHUB_SHA" -F force=true > /dev/null
+          else
+            gh api "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$GITHUB_SHA" > /dev/null
+          fi
+          sha="$(gh api "repos/$REPO/contents/CHANGELOG.md?ref=$branch" --jq .sha 2>/dev/null || true)"
+          bot="${APP_SLUG}[bot]"
+          bot_id="$(gh api "users/$bot" --jq .id)"
+          printf 'chore(release): %s\n\nSigned-off-by: %s <%s+%s@users.noreply.github.com>\n' \
+            "$TAG" "$bot" "$bot_id" "$bot" > "$RUNNER_TEMP/message"
+          base64 -w0 "$RUNNER_TEMP/CHANGELOG.md" > "$RUNNER_TEMP/changelog.b64"
+          gh api -X PUT "repos/$REPO/contents/CHANGELOG.md" \
+            -F message=@"$RUNNER_TEMP/message" \
+            -f branch="$branch" \
+            -F content=@"$RUNNER_TEMP/changelog.b64" \
+            ${sha:+-f sha="$sha"} > /dev/null
+          pr="$(gh pr list -R "$REPO" --head "$branch" --state open --json url --jq '.[0].url // empty')"
+          if [ -z "$pr" ]; then
+            pr="$(gh pr create -R "$REPO" --base main --head "$branch" \
+              --title "chore(release): $TAG" --body-file "$RUNNER_TEMP/body.md")"
+          else
+            gh pr edit "$pr" -R "$REPO" --body-file "$RUNNER_TEMP/body.md" > /dev/null
+          fi
+          echo "Release pull request for \`$TAG\`: $pr" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: publish
+    if: >-
+      github.event_name == 'push' &&
+      startsWith(github.event.head_commit.message, 'chore(release): v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Waits for the owner (terraform/github: required reviewer), from main only.
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read the version and its notes
+        id: version
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          subject="${MESSAGE%%$'\n'*}"
+          re='^chore\(release\): (v([0-9]+\.[0-9]+\.[0-9]+))( \(#[0-9]+\))?$'
+          [[ "$subject" =~ $re ]] || { echo "::error::not a release commit: $subject"; exit 1; }
+          tag="${BASH_REMATCH[1]}"
+          version="${BASH_REMATCH[2]}"
+          awk -v head="## [$version] - " '
+            index($0, head) == 1 { found = 1; next }
+            found && (/^## \[/ || /^\[[^]]+\]: /) { exit }
+            found { print }
+          ' CHANGELOG.md | sed -e '/./,$!d' > "$RUNNER_TEMP/notes.md"
+          [ -s "$RUNNER_TEMP/notes.md" ] || { echo "::error::CHANGELOG.md has no section for $version"; exit 1; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app
+        with:
+          client-id: ${{ vars.IAC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.IAC_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+
+      # A draft first: its files are attached before it is published, since a published release can no
+      # longer change. Publishing creates the tag on the merged commit.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" -R "$REPO" > /dev/null 2>&1; then
+            echo "::error::release $TAG already exists"; exit 1
+          fi
+          gh release create "$TAG" -R "$REPO" --draft --target "$GITHUB_SHA" \
+            --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          gh release edit "$TAG" -R "$REPO" --draft=false --latest
+          echo "Released $TAG: $GITHUB_SERVER_URL/$REPO/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
