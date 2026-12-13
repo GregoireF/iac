@@ -8,26 +8,29 @@ experimental = false
 lockfile = true          # mise.lock records the URL and checksum of every tool, per platform
 
 [tools]
+# Go tools whose release binaries lag behind Go's security fixes are built from source with this Go
+# (go: backend, modules checked against the Go checksum database). See docs/reference/toolchain.md.
+'core:go' = '1.27.5'
 # OpenTofu and its linters
 'aqua:opentofu/opentofu' = '1.13.11'
-'aqua:terraform-linters/tflint' = '0.66.0'
-'aqua:terraform-docs/terraform-docs' = '0.25.1'
+'go:github.com/terraform-linters/tflint' = '0.66.0'
+'go:github.com/terraform-docs/terraform-docs' = '0.25.1'
 # Secrets (ADR 0004)
-'aqua:getsops/sops' = '3.13.3'
+'go:github.com/getsops/sops/v3/cmd/sops' = '3.13.3'
 'aqua:str4d/rage' = '0.13.0'
 # Policy as code (ADR 0007)
 'aqua:open-policy-agent/opa' = '1.23.2'
 'aqua:kyverno/kyverno' = '1.20.0'
-'aqua:yannh/kubeconform' = '0.8.0'
-'aqua:cue-lang/cue' = '0.18.0'                 # same pin as utils: validates norms.json and overlays
+'go:github.com/yannh/kubeconform/cmd/kubeconform' = '0.8.0'
+'go:cuelang.org/go/cmd/cue' = '0.18.0'           # same pin as utils: validates norms.json and overlays
 # Kubernetes (ADR 0012)
-'aqua:k3d-io/k3d' = '5.9.0'
+'go:github.com/k3d-io/k3d/v5' = '5.9.0'
 'aqua:kubernetes/kubectl' = '1.37.4'
-'aqua:helm/helm' = '4.3.3'
+'go:helm.sh/helm/v4/cmd/helm' = '4.3.3'
 'aqua:fluxcd/flux2' = '2.10.2'
 # Security and workflow audits (ADR 0008)
-'aqua:aquasecurity/trivy' = '0.77.0'
-'aqua:rhysd/actionlint' = '1.7.12'
+'go:github.com/aquasecurity/trivy/cmd/trivy' = '0.77.0'
+'go:github.com/rhysd/actionlint/cmd/actionlint' = '1.7.12'
 'pipx:zizmor' = { version = '1.33.1', python = '3.13.18' }
 'pipx:checkov' = { version = '3.4.14', python = '3.13.18' }
 # Containers (ADR 0014)
@@ -39,10 +42,10 @@ lockfile = true          # mise.lock records the URL and checksum of every tool,
 'pipx:ansible-core' = { version = '2.22.1', python = '3.13.18' }
 'pipx:ansible-lint' = { version = '26.11.1', python = '3.13.18' }
 # The maintainer's own tools (ADR 0006)
-'aqua:cli/cli' = '2.107.0'
+'go:github.com/cli/cli/v2/cmd/gh' = '2.107.0'
 'github:GregoireF/ship-it' = '0.2.0'
 'github:GregoireF/kiwa' = '0.1.0'
-'github:GregoireF/addlicense' = '1.0.1'
+'go:github.com/GregoireF/addlicense/cmd/addlicense' = '1.0.1'
 'pipx:copier' = { version = '9.19.1', python = '3.13.18' } # templates (ADR 0009)
 # actionshelf joins once it is published (pre-alpha, not released yet)
 # Git hooks

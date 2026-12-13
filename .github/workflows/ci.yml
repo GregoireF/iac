@@ -35,7 +35,7 @@ jobs:
         with:
           version: ${{ env.MISE_VERSION }}
           cache: false
-          install_args: aqua:opentofu/opentofu aqua:terraform-linters/tflint aqua:terraform-docs/terraform-docs aqua:cue-lang/cue
+          install_args: core:go aqua:opentofu/opentofu go:github.com/terraform-linters/tflint go:github.com/terraform-docs/terraform-docs go:cuelang.org/go/cmd/cue
       - run: mise run fmt:check
       - run: mise run validate
       - run: mise run lint
@@ -57,7 +57,7 @@ jobs:
         with:
           version: ${{ env.MISE_VERSION }}
           cache: false
-          install_args: aqua:open-policy-agent/opa aqua:kubernetes/kubectl aqua:yannh/kubeconform aqua:kyverno/kyverno
+          install_args: aqua:open-policy-agent/opa aqua:kubernetes/kubectl core:go go:github.com/yannh/kubeconform/cmd/kubeconform aqua:kyverno/kyverno
       - run: mise run policy
       - run: mise run k8s
 
@@ -94,7 +94,7 @@ jobs:
         with:
           version: ${{ env.MISE_VERSION }}
           cache: false
-          install_args: core:python aqua:aquasecurity/trivy aqua:astral-sh/uv pipx:checkov
+          install_args: core:python core:go go:github.com/aquasecurity/trivy/cmd/trivy aqua:astral-sh/uv pipx:checkov
       # SARIF first (Security tab), then the same gate as `mise run security`
       - name: SARIF
         run: |
