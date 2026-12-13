@@ -271,10 +271,10 @@ locals {
         dismiss_stale_reviews = true
       }
 
-      # dist's release jobs run from v* tags; CARGO_REGISTRY_TOKEN is an environment secret until
-      # crates.io trusted publishing replaces it (ADR 0005).
+      # dist's release jobs run from v* tags; crates.io trusted publishing reads this environment's
+      # name from the OIDC token (ADR 0005). The owner approves each publish.
       environments = {
-        release = { deployment_branch_policy = "all" }
+        release = { deployment_branch_policy = "all", reviewers = ["GregoireF"] }
       }
     }
 
