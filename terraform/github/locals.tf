@@ -97,9 +97,8 @@ locals {
       topics      = ["go", "cli", "license", "spdx", "reuse", "compliance", "oss-tooling", "devtools", "ci"]
       visibility  = "public"
       has_issues  = true
-      # The wiki is synced from docs/ on main by addlicense's own workflow; it goes when the
-      # documentation site replaces it (a backup of it is kept offline).
-      has_wiki               = true
+      # Its former wiki pages live in docs/ (ADR 0017).
+      has_wiki               = false
       has_projects           = false
       allow_merge_commit     = false
       allow_squash_merge     = true
