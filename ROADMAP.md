@@ -47,6 +47,8 @@ aims for; `1.0.0` is cut when every milestone up to it has met its exit criterio
 
 - [x] feat: iac releases through ship-it, on a `run:release` label or a manual run: the plan proposes the
   version and the notes, the `release` environment waits for the owner, the tag and the release follow
+- [x] feat: each release attaches a CycloneDX SBOM of the tools, providers and charts, attested with the
+  source archive's build provenance
 - [ ] feat: deployments pruned by a shared actionshelf workflow on iac, ship-it, kiwa, homebrew-tap and
   telly: the last deployments of each environment are kept
 - [ ] feat: new repositories start protected, with GitHub's signed initial commit

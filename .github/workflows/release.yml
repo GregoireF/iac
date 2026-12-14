@@ -168,10 +168,20 @@ jobs:
     environment: release
     permissions:
       contents: read
+      id-token: write # Sigstore certificate of the attestations
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # mise's aqua backend: authenticated, higher rate limit
+        with:
+          version: ${{ env.MISE_VERSION }}
+          cache: false
+          install_args: aqua:aquasecurity/trivy
 
       - name: Read the version and its notes
         id: version
@@ -191,6 +201,26 @@ jobs:
           ' CHANGELOG.md | sed -e '/./,$!d' > "$RUNNER_TEMP/notes.md"
           [ -s "$RUNNER_TEMP/notes.md" ] || { echo "::error::CHANGELOG.md has no section for $version"; exit 1; }
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      # The source of the release and its CycloneDX SBOM (scripts/sbom.sh): tools, providers, charts.
+      - name: Build the release files
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dist"
+          git archive --format=tar.gz --prefix="iac-$TAG/" -o "$RUNNER_TEMP/dist/iac-$TAG.tar.gz" "$GITHUB_SHA"
+          mise run sbom "$RUNNER_TEMP/dist/iac-$TAG.cdx.json" "$TAG"
+
+      # Build provenance of both files, and the SBOM attested as the source archive's bill of materials:
+      # `gh attestation verify` checks them (docs/how-to/release.md).
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/dist/*
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/dist/iac-${{ steps.version.outputs.tag }}.tar.gz
+          sbom-path: ${{ runner.temp }}/dist/iac-${{ steps.version.outputs.tag }}.cdx.json
 
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app
@@ -214,6 +244,6 @@ jobs:
             echo "::error::release $TAG already exists"; exit 1
           fi
           gh release create "$TAG" -R "$REPO" --draft --target "$GITHUB_SHA" \
-            --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+            --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP"/dist/*
           gh release edit "$TAG" -R "$REPO" --draft=false --latest
           echo "Released $TAG: $GITHUB_SERVER_URL/$REPO/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"

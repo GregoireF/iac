@@ -41,7 +41,7 @@ flowchart TB
 | `scorecard.yml` | push, weekly, manual | OpenSSF Scorecard, results in the Security tab |
 | `requests.yml` | issue opened, edited, labelled (owner only) | Validates a request form with `scripts/request.py`, comments the exact change, labels `request:ready` or `request:invalid` |
 | `commands.yml` | pull request labelled `run:*` (owner only) | Dispatches plans, the end-to-end run or every gate on the PR branch, or the release on `main`, then removes the label |
-| `release.yml` | manual on `main` (`run:release`), push of `CHANGELOG.md` to `main` | `ship release plan`, then the App opens the release pull request with the notes in `CHANGELOG.md`; once merged, the `release` environment waits for the owner, then the tag and the GitHub release ([Release iac](../how-to/release.md)) |
+| `release.yml` | manual on `main` (`run:release`), push of `CHANGELOG.md` to `main` | `ship release plan`, then the App opens the release pull request with the notes in `CHANGELOG.md`; once merged, the `release` environment waits for the owner, then the tag and the GitHub release with the source archive and its CycloneDX SBOM, both attested ([Release iac](../how-to/release.md)) |
 | `stale.yml` | weekly, manual | Marks and closes inactive issues and pull requests |
 | `app-token-keepalive.yml` | monthly, manual | Exchanges the App's refresh token so it never lapses; fails when the owner must authorize the App again ([Authorize the App](../how-to/authorize-the-app.md)) |
 | `credential-expiry.yml` | weekly, manual, inventory pull requests | Opens an issue 30 days before a credential of `secrets/inventory.yaml` expires; warns on an expiry that is not a date |

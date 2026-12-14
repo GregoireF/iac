@@ -40,6 +40,7 @@ flowchart LR
 |---|---|
 | `fmt` | Formats every HCL file in place |
 | `docs` | Writes the module READMEs with terraform-docs |
+| `sbom [output] [version]` | Writes a CycloneDX SBOM (default `sbom.cdx.json`): Python tool locks, `mise.lock` tools, OpenTofu providers, Flux charts; each release attaches one |
 | `plan [stack]` | Plans `terraform/<stack>` (default `github`) against its encrypted state, then checks the saved plan with the OPA rules; reads the account with your `gh` login, changes nothing |
 | `request <issue>` | Turns a `request:ready` issue into a signed commit and a pull request ([self-service](../how-to/self-service.md)); ship-it takes this over in phase 3 |
 
