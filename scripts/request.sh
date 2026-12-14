@@ -47,7 +47,12 @@ msg="$(mktemp)"
   echo "$title"
   echo
   echo "Requested in #$n through the self-service form."
-  jq -r '.fields | to_entries[] | select(.value != "") | "- \(.key): \(.value)"' <<<"$plan"
+  # One item per field, wrapped to the 72-column body of the commit policy
+  # (scripts/check-commit-msg.sh): a description or a topic list is longer.
+  jq -r '.fields | to_entries[] | select(.value != "") | "- \(.key): \(.value)"' <<<"$plan" |
+    while IFS= read -r item; do
+      fold -s -w 70 <<<"$item" | sed -e 's/ *$//' -e '1!s/^/  /'
+    done
 } > "$msg"
 git commit --quiet -s -F "$msg"; rm -f "$msg"
 echo "→ $(git log -1 --format='%h %s')"
