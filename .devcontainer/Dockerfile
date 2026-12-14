@@ -65,12 +65,13 @@ WORKDIR /home/${USERNAME}/toolchain
 # secret, lifts the API rate limit of mise's aqua and github backends; it never lands in a layer.
 COPY --chown=${USERNAME}:${USERNAME} mise.toml mise.lock ./
 COPY --chown=${USERNAME}:${USERNAME} .mise/locks/ .mise/locks/
-# Downloads stay in a BuildKit cache: faster rebuilds, and no archive left in the image.
+# Downloads stay in a BuildKit cache: faster rebuilds, and no archive left in the image. The Go module
+# cache of the go: tools goes there too: module sources (test keys included) never reach a layer.
 # The activation line must stay literal in .bashrc: it is evaluated by each shell (SC2016 is intended).
 # hadolint ignore=SC2016
 RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN,uid=${USER_UID} \
     --mount=type=cache,target=/home/${USERNAME}/.cache,uid=${USER_UID},gid=${USER_GID},sharing=locked \
-    export UV_LINK_MODE=copy \
+    export UV_LINK_MODE=copy GOMODCACHE=/home/${USERNAME}/.cache/go-mod \
  && mise trust --yes mise.toml \
  && mise install --locked aqua:astral-sh/uv core:python \
  && mise install --locked \
