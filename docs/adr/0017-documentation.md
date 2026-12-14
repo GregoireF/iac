@@ -14,7 +14,7 @@ code, and not checked by the documentation linters. Syncing a folder into it gav
 | Where | What |
 |---|---|
 | `docs/` and `README.md` of the repository | The only source. Markdown, organised by [Diátaxis](https://diataxis.fr) (tutorials, how-to, reference, explanation), in English, reviewed in pull requests like the code |
-| GitHub Pages | Only for user-facing products: `ship-it`, `kiwa`, `addlicense`, and the `homebrew-tap` catalog. The site is built in CI from the repository's Markdown (and the tap's data files); nothing is written on the site by hand |
+| GitHub Pages | Only for user-facing products: `ship-it`, `kiwa`, `addlicense`, `actionshelf`, and the `homebrew-tap` catalog. The site is built in CI from the repository's Markdown (and the tap's data files); nothing is written on the site by hand |
 | GitHub wiki | Off in every repository (`has_wiki = false`, set by `iac`) |
 | `iac` and the other repositories | Markdown only, read on GitHub; no site |
 
