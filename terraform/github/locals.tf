@@ -22,9 +22,10 @@ locals {
       archived               = false
       inject_standard_files  = false
 
+      # No workflow yet: a required check nothing reports would block every change.
       branch_protection = {
         enabled                = true
-        required_status_checks = ["Commitlint"]
+        required_status_checks = []
         require_pr_reviews     = false
       }
     }
