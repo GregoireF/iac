@@ -371,9 +371,9 @@ locals {
       }
     }
 
-    # Fleet norms, shared configurations and libraries, generated from CUE. Its first push needs
-    # an unprotected main (the signed root commit); a follow-up pull request turns protection on,
-    # with the checks actionshelf writes, before the initialization pull request merges.
+    # Fleet norms, shared configurations and libraries, generated from CUE. Its signed root commit
+    # went to an unprotected main; its content arrives by pull request, under the ruleset. The
+    # required checks come with the workflows actionshelf writes.
     utils = {
       description            = "Shared norms, configurations and libraries of the GregoireF repositories, generated from CUE."
       topics                 = ["cue", "norms", "configuration", "conventions", "platform-engineering"]
@@ -390,8 +390,10 @@ locals {
       allow_auto_merge       = true
 
       branch_protection = {
-        enabled                = false
+        enabled                = true
         required_status_checks = []
+        strict_status_checks   = false
+        require_pr_reviews     = true
       }
     }
 
