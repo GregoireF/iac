@@ -371,6 +371,28 @@ locals {
       }
     }
 
+    # A fork of stevemao/github-issue-templates the maintainer once contributed to. The fleet's issue
+    # and pull request templates live in .github, so it is archived (ADR 0015): read-only, still visible.
+    github-issue-templates = {
+      description            = "Archived fork of stevemao/github-issue-templates; the issue and pull request templates of GregoireF live in GregoireF/.github."
+      topics                 = []
+      visibility             = "public"
+      has_issues             = false
+      has_wiki               = false
+      has_projects           = false
+      allow_merge_commit     = true
+      allow_squash_merge     = true
+      allow_rebase_merge     = true
+      delete_branch_on_merge = false
+      archived               = true
+      inject_standard_files  = false
+      protect_tags           = false
+
+      branch_protection = {
+        enabled                = false
+        required_status_checks = []
+      }
+    }
     # Fleet norms, shared configurations and libraries, generated from CUE. Its signed root commit
     # went to an unprotected main; its content arrives by pull request, under the ruleset. The
     # required checks come with the workflows actionshelf writes.
