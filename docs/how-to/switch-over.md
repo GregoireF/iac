@@ -46,8 +46,8 @@ leaves its secret as it is on GitHub, so the file can start with the values that
 ## 3. Create the GitHub App
 
 Create the App `gregoiref-iac` in the account settings, without a webhook, with these repository
-permissions: Administration, Contents, Environments, Secrets, Variables (read and write), Metadata
-(read). Install it on every repository of the account. Keep its client ID and generate a private key (Credentials, Key pairs).
+permissions: Administration, Contents, Environments, Pages, Secrets, Variables (read and write),
+Metadata (read). Install it on every repository of the account. Keep its client ID and generate a private key (Credentials, Key pairs).
 
 ## 4. Create the new repository
 
