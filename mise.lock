@@ -2,53 +2,6 @@
 
 lockfile_version = 5
 
-[[tools."aqua:aquasecurity/trivy"]]
-version = "0.77.0"
-backend = "aqua:aquasecurity/trivy"
-specifiers = ["0.77.0"]
-
-[tools."aqua:aquasecurity/trivy"."platforms.linux-arm64"]
-checksum = "sha256:fd74c0251b136a68532f1cdbe38c3a52c2da1b4f11b0b81f643babfbc36ca595"
-url = "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-ARM64.tar.gz"
-url_api = "https://api.github.com/repos/aquasecurity/trivy/releases/assets/816999478"
-provenance = "cosign"
-
-[tools."aqua:aquasecurity/trivy"."platforms.linux-arm64-musl"]
-checksum = "sha256:fd74c0251b136a68532f1cdbe38c3a52c2da1b4f11b0b81f643babfbc36ca595"
-url = "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-ARM64.tar.gz"
-url_api = "https://api.github.com/repos/aquasecurity/trivy/releases/assets/816999478"
-provenance = "cosign"
-
-[tools."aqua:aquasecurity/trivy"."platforms.linux-x64"]
-checksum = "sha256:c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
-url = "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz"
-url_api = "https://api.github.com/repos/aquasecurity/trivy/releases/assets/816999499"
-provenance = "cosign"
-
-[tools."aqua:aquasecurity/trivy"."platforms.linux-x64-musl"]
-checksum = "sha256:c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
-url = "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz"
-url_api = "https://api.github.com/repos/aquasecurity/trivy/releases/assets/816999499"
-provenance = "cosign"
-
-[tools."aqua:aquasecurity/trivy"."platforms.macos-arm64"]
-checksum = "sha256:83a0ed9b360e31c07b9bdfed3dadea01136f83fbe3b7f6f57112b2aa033783c5"
-url = "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_macOS-ARM64.tar.gz"
-url_api = "https://api.github.com/repos/aquasecurity/trivy/releases/assets/816999200"
-provenance = "cosign"
-
-[tools."aqua:aquasecurity/trivy"."platforms.macos-x64"]
-checksum = "sha256:80418b41b3371b2013a28d438f6051e0d430ba6619a71efb4bcb423b367fdfd7"
-url = "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_macOS-64bit.tar.gz"
-url_api = "https://api.github.com/repos/aquasecurity/trivy/releases/assets/816999204"
-provenance = "cosign"
-
-[tools."aqua:aquasecurity/trivy"."platforms.windows-x64"]
-checksum = "sha256:a9edb7f1fa8cc1617368dc9012a949448f37e0649f3995028bf15d0915115ceb"
-url = "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_windows-64bit.zip"
-url_api = "https://api.github.com/repos/aquasecurity/trivy/releases/assets/816999208"
-provenance = "cosign"
-
 [[tools."aqua:astral-sh/uv"]]
 version = "0.13.15"
 backend = "aqua:astral-sh/uv"
@@ -94,53 +47,6 @@ provenance = "github-attestations"
 checksum = "sha256:acd56d3aa1f34368c52f7f5d3230abdf3e17f43247c396c0096821f5219b5c6c"
 url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648563"
-provenance = "github-attestations"
-
-[[tools."aqua:cli/cli"]]
-version = "2.107.0"
-backend = "aqua:cli/cli"
-specifiers = ["2.107.0"]
-
-[tools."aqua:cli/cli"."platforms.linux-arm64"]
-checksum = "sha256:2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566910"
-provenance = "github-attestations"
-
-[tools."aqua:cli/cli"."platforms.linux-arm64-musl"]
-checksum = "sha256:2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566910"
-provenance = "github-attestations"
-
-[tools."aqua:cli/cli"."platforms.linux-x64"]
-checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
-provenance = "github-attestations"
-
-[tools."aqua:cli/cli"."platforms.linux-x64-musl"]
-checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
-provenance = "github-attestations"
-
-[tools."aqua:cli/cli"."platforms.macos-arm64"]
-checksum = "sha256:91e143fc21df77ec3130b7e68711f71075dd6aae330296f25fc8819a2f574fbe"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_arm64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567001"
-provenance = "github-attestations"
-
-[tools."aqua:cli/cli"."platforms.macos-x64"]
-checksum = "sha256:fdaeb8bc75e2af94ef5beb57723c9d7521e546070479dffa370f98de95f006be"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567002"
-provenance = "github-attestations"
-
-[tools."aqua:cli/cli"."platforms.windows-x64"]
-checksum = "sha256:c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567091"
 provenance = "github-attestations"
 
 [[tools."aqua:crate-ci/typos"]]
@@ -189,53 +95,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/crate-ci/typos/releases/assets/815616739"
 
-[[tools."aqua:cue-lang/cue"]]
-version = "0.18.0"
-backend = "aqua:cue-lang/cue"
-specifiers = ["0.18.0"]
-
-[tools."aqua:cue-lang/cue"."platforms.linux-arm64"]
-checksum = "sha256:20b99a70821f358413318d80c956d36214aa98f61307af19130d31c3490b8451"
-checksum_source = "mise-versions"
-url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930834"
-
-[tools."aqua:cue-lang/cue"."platforms.linux-arm64-musl"]
-checksum = "sha256:20b99a70821f358413318d80c956d36214aa98f61307af19130d31c3490b8451"
-checksum_source = "mise-versions"
-url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930834"
-
-[tools."aqua:cue-lang/cue"."platforms.linux-x64"]
-checksum = "sha256:6f763cc20c42174344fbead70737714d63a50c3fa7ec71179e67974c4f9c5f81"
-checksum_source = "mise-versions"
-url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930835"
-
-[tools."aqua:cue-lang/cue"."platforms.linux-x64-musl"]
-checksum = "sha256:6f763cc20c42174344fbead70737714d63a50c3fa7ec71179e67974c4f9c5f81"
-checksum_source = "mise-versions"
-url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930835"
-
-[tools."aqua:cue-lang/cue"."platforms.macos-arm64"]
-checksum = "sha256:9f8959a8a8bee82db08facd890b138f285c0b850b8b18125086761c0fded58a5"
-checksum_source = "mise-versions"
-url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930830"
-
-[tools."aqua:cue-lang/cue"."platforms.macos-x64"]
-checksum = "sha256:d122cb6717bc6b80240882a3a85ae5d364e5483e57829c185d58214bd93206e9"
-checksum_source = "mise-versions"
-url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930833"
-
-[tools."aqua:cue-lang/cue"."platforms.windows-x64"]
-checksum = "sha256:c2b17fc673b1395704cf4db657327c5f9da831edab5164531ec315ba05bb95b4"
-checksum_source = "mise-versions"
-url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_windows_amd64.zip"
-url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930836"
-
 [[tools."aqua:fluxcd/flux2"]]
 version = "2.10.2"
 backend = "aqua:fluxcd/flux2"
@@ -281,53 +140,6 @@ checksum = "sha256:8e2fdf1fa83045fc0fda14ea0cbb22f335c56ef42713c147b45ee8e768177
 checksum_source = "mise-versions"
 url = "https://github.com/fluxcd/flux2/releases/download/v2.10.2/flux_2.10.2_windows_amd64.zip"
 url_api = "https://api.github.com/repos/fluxcd/flux2/releases/assets/860545792"
-
-[[tools."aqua:getsops/sops"]]
-version = "3.13.3"
-backend = "aqua:getsops/sops"
-specifiers = ["3.13.3"]
-
-[tools."aqua:getsops/sops"."platforms.linux-arm64"]
-checksum = "sha256:53b0abacd38ef1b12a66d6c100956691b9cefce018d91f81e73ddf7438b94d77"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.arm64"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808229"
-provenance = "cosign"
-
-[tools."aqua:getsops/sops"."platforms.linux-arm64-musl"]
-checksum = "sha256:53b0abacd38ef1b12a66d6c100956691b9cefce018d91f81e73ddf7438b94d77"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.arm64"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808229"
-provenance = "cosign"
-
-[tools."aqua:getsops/sops"."platforms.linux-x64"]
-checksum = "sha256:e5bec3346a873ae91d871550f3e698c1aad962aff462a080e40f25fde17fef6b"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808201"
-provenance = "cosign"
-
-[tools."aqua:getsops/sops"."platforms.linux-x64-musl"]
-checksum = "sha256:e5bec3346a873ae91d871550f3e698c1aad962aff462a080e40f25fde17fef6b"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808201"
-provenance = "cosign"
-
-[tools."aqua:getsops/sops"."platforms.macos-arm64"]
-checksum = "sha256:b97c0d434aab577dc40310e8d22ff9e45eef4c80638ab978daae9b4681c59286"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.darwin.arm64"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808198"
-provenance = "cosign"
-
-[tools."aqua:getsops/sops"."platforms.macos-x64"]
-checksum = "sha256:42162d5cef10b74fcf80a045a70e658d7ce6e63d6ea1be6f347e44015714468d"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.darwin.amd64"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808228"
-provenance = "cosign"
-
-[tools."aqua:getsops/sops"."platforms.windows-x64"]
-checksum = "sha256:a4a9a398858fe8b2ef72d9686d930bf7c5cece9be74ad83ac3b53cfdd70e6b1c"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.amd64.exe"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808200"
-provenance = "cosign"
 
 [[tools."aqua:hadolint/hadolint"]]
 version = "2.16.1"
@@ -375,86 +187,6 @@ checksum = "sha256:5a6143afe4def7cab2d0f7deb1038171ee16095c2a020df648fdb75d54130
 url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-windows-x86_64.exe"
 url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529332"
 provenance = "github-attestations"
-
-[[tools."aqua:helm/helm"]]
-version = "4.3.3"
-backend = "aqua:helm/helm"
-specifiers = ["4.3.3"]
-
-[tools."aqua:helm/helm"."platforms.linux-arm64"]
-checksum = "sha256:4df87b2eb63600185b960efb3eb16524e4cc50a0165555943639fae4ca462637"
-url = "https://get.helm.sh/helm-v4.3.3-linux-arm64.tar.gz"
-
-[tools."aqua:helm/helm"."platforms.linux-arm64-musl"]
-checksum = "sha256:4df87b2eb63600185b960efb3eb16524e4cc50a0165555943639fae4ca462637"
-url = "https://get.helm.sh/helm-v4.3.3-linux-arm64.tar.gz"
-
-[tools."aqua:helm/helm"."platforms.linux-x64"]
-checksum = "sha256:6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
-url = "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz"
-
-[tools."aqua:helm/helm"."platforms.linux-x64-musl"]
-checksum = "sha256:6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
-url = "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz"
-
-[tools."aqua:helm/helm"."platforms.macos-arm64"]
-checksum = "sha256:f9159afca8952e25e7fd4f9b74b07cb402b11a6c38c5366f930cfd2ef27f5462"
-url = "https://get.helm.sh/helm-v4.3.3-darwin-arm64.tar.gz"
-
-[tools."aqua:helm/helm"."platforms.macos-x64"]
-checksum = "sha256:5507653dc84c6df03802241446486777b421737ea15cf16f5bc59db8b31244fe"
-url = "https://get.helm.sh/helm-v4.3.3-darwin-amd64.tar.gz"
-
-[tools."aqua:helm/helm"."platforms.windows-x64"]
-checksum = "sha256:b2cba65f8ec3de4f35ce499a1ea09774568cf8bca1b61569ef52bc67c5b8f011"
-url = "https://get.helm.sh/helm-v4.3.3-windows-amd64.tar.gz"
-
-[[tools."aqua:k3d-io/k3d"]]
-version = "5.9.0"
-backend = "aqua:k3d-io/k3d"
-specifiers = ["5.9.0"]
-
-[tools."aqua:k3d-io/k3d"."platforms.linux-arm64"]
-checksum = "sha256:03cde5cf23e6e8e67de5a039ecf26e5b85aca82fba3e5d13dadf904cd218a250"
-checksum_source = "mise-versions"
-url = "https://github.com/k3d-io/k3d/releases/download/v5.9.0/k3d-linux-arm64"
-url_api = "https://api.github.com/repos/k3d-io/k3d/releases/assets/436305757"
-
-[tools."aqua:k3d-io/k3d"."platforms.linux-arm64-musl"]
-checksum = "sha256:03cde5cf23e6e8e67de5a039ecf26e5b85aca82fba3e5d13dadf904cd218a250"
-checksum_source = "mise-versions"
-url = "https://github.com/k3d-io/k3d/releases/download/v5.9.0/k3d-linux-arm64"
-url_api = "https://api.github.com/repos/k3d-io/k3d/releases/assets/436305757"
-
-[tools."aqua:k3d-io/k3d"."platforms.linux-x64"]
-checksum = "sha256:06d8f25bc3a971c4eb29e0ff08429b180402db0f4dec838c9eac427e296800a0"
-checksum_source = "mise-versions"
-url = "https://github.com/k3d-io/k3d/releases/download/v5.9.0/k3d-linux-amd64"
-url_api = "https://api.github.com/repos/k3d-io/k3d/releases/assets/436305793"
-
-[tools."aqua:k3d-io/k3d"."platforms.linux-x64-musl"]
-checksum = "sha256:06d8f25bc3a971c4eb29e0ff08429b180402db0f4dec838c9eac427e296800a0"
-checksum_source = "mise-versions"
-url = "https://github.com/k3d-io/k3d/releases/download/v5.9.0/k3d-linux-amd64"
-url_api = "https://api.github.com/repos/k3d-io/k3d/releases/assets/436305793"
-
-[tools."aqua:k3d-io/k3d"."platforms.macos-arm64"]
-checksum = "sha256:fe106541d5d0a3f18debcd4d432a16f8c0ce3e6ddc06f8fbb6f696a122313e00"
-checksum_source = "mise-versions"
-url = "https://github.com/k3d-io/k3d/releases/download/v5.9.0/k3d-darwin-arm64"
-url_api = "https://api.github.com/repos/k3d-io/k3d/releases/assets/436305875"
-
-[tools."aqua:k3d-io/k3d"."platforms.macos-x64"]
-checksum = "sha256:b4aabc37534f95b9c764e7823f2df923f50d57600837aa60a06266cce47db732"
-checksum_source = "mise-versions"
-url = "https://github.com/k3d-io/k3d/releases/download/v5.9.0/k3d-darwin-amd64"
-url_api = "https://api.github.com/repos/k3d-io/k3d/releases/assets/436305915"
-
-[tools."aqua:k3d-io/k3d"."platforms.windows-x64"]
-checksum = "sha256:49d0b9c796f5b8ba6f58a1dd5469e8b7b34bf9b6ce9078633eedb2789680a034"
-checksum_source = "mise-versions"
-url = "https://github.com/k3d-io/k3d/releases/download/v5.9.0/k3d-windows-amd64.exe"
-url_api = "https://api.github.com/repos/k3d-io/k3d/releases/assets/436305724"
 
 [[tools."aqua:kubernetes/kubectl"]]
 version = "1.37.4"
@@ -675,53 +407,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_windows_amd64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813177535"
 
-[[tools."aqua:rhysd/actionlint"]]
-version = "1.7.12"
-backend = "aqua:rhysd/actionlint"
-specifiers = ["1.7.12"]
-
-[tools."aqua:rhysd/actionlint"."platforms.linux-arm64"]
-checksum = "sha256:325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6"
-url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924897"
-provenance = "github-attestations"
-
-[tools."aqua:rhysd/actionlint"."platforms.linux-arm64-musl"]
-checksum = "sha256:325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6"
-url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924897"
-provenance = "github-attestations"
-
-[tools."aqua:rhysd/actionlint"."platforms.linux-x64"]
-checksum = "sha256:8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
-url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924896"
-provenance = "github-attestations"
-
-[tools."aqua:rhysd/actionlint"."platforms.linux-x64-musl"]
-checksum = "sha256:8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
-url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924896"
-provenance = "github-attestations"
-
-[tools."aqua:rhysd/actionlint"."platforms.macos-arm64"]
-checksum = "sha256:aba9ced2dee8d27fecca3dc7feb1a7f9a52caefa1eb46f3271ea66b6e0e6953f"
-url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924893"
-provenance = "github-attestations"
-
-[tools."aqua:rhysd/actionlint"."platforms.macos-x64"]
-checksum = "sha256:5b44c3bc2255115c9b69e30efc0fecdf498fdb63c5d58e17084fd5f16324c644"
-url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924880"
-provenance = "github-attestations"
-
-[tools."aqua:rhysd/actionlint"."platforms.windows-x64"]
-checksum = "sha256:6e7241b51e6817ea6a047693d8e6fed13b31819c9a0dd6c5a726e1592d22f6e9"
-url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_windows_amd64.zip"
-url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924919"
-provenance = "github-attestations"
-
 [[tools."aqua:str4d/rage"]]
 version = "0.13.0"
 backend = "aqua:str4d/rage"
@@ -768,194 +453,6 @@ checksum = "sha256:61db312eafa0f8a3e15a027fb99016060da6587105c2cef8752f53979d4de
 checksum_source = "mise-versions"
 url = "https://github.com/str4d/rage/releases/download/v0.13.0/rage-v0.13.0-x86_64-windows.zip"
 url_api = "https://api.github.com/repos/str4d/rage/releases/assets/818780052"
-
-[[tools."aqua:terraform-docs/terraform-docs"]]
-version = "0.25.1"
-backend = "aqua:terraform-docs/terraform-docs"
-specifiers = ["0.25.1"]
-
-[tools."aqua:terraform-docs/terraform-docs"."platforms.linux-arm64"]
-checksum = "sha256:a5b4b1ae887138fe1c617fe4e1aea272511d9a7ffc2cf98b0a2aacd87b348b56"
-checksum_source = "mise-versions"
-url = "https://github.com/terraform-docs/terraform-docs/releases/download/v0.25.1/terraform-docs-v0.25.1-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/terraform-docs/terraform-docs/releases/assets/739786875"
-
-[tools."aqua:terraform-docs/terraform-docs"."platforms.linux-arm64-musl"]
-checksum = "sha256:a5b4b1ae887138fe1c617fe4e1aea272511d9a7ffc2cf98b0a2aacd87b348b56"
-checksum_source = "mise-versions"
-url = "https://github.com/terraform-docs/terraform-docs/releases/download/v0.25.1/terraform-docs-v0.25.1-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/terraform-docs/terraform-docs/releases/assets/739786875"
-
-[tools."aqua:terraform-docs/terraform-docs"."platforms.linux-x64"]
-checksum = "sha256:246f1a3211c9dbbed4c4af82b856dbd40acda78816ac8cdb5203c2869b659c76"
-checksum_source = "mise-versions"
-url = "https://github.com/terraform-docs/terraform-docs/releases/download/v0.25.1/terraform-docs-v0.25.1-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/terraform-docs/terraform-docs/releases/assets/739786994"
-
-[tools."aqua:terraform-docs/terraform-docs"."platforms.linux-x64-musl"]
-checksum = "sha256:246f1a3211c9dbbed4c4af82b856dbd40acda78816ac8cdb5203c2869b659c76"
-checksum_source = "mise-versions"
-url = "https://github.com/terraform-docs/terraform-docs/releases/download/v0.25.1/terraform-docs-v0.25.1-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/terraform-docs/terraform-docs/releases/assets/739786994"
-
-[tools."aqua:terraform-docs/terraform-docs"."platforms.macos-arm64"]
-checksum = "sha256:b2d2c6a618f331cacb2f766102a8e917fec758bca9573e3e539a799ae4bce225"
-checksum_source = "mise-versions"
-url = "https://github.com/terraform-docs/terraform-docs/releases/download/v0.25.1/terraform-docs-v0.25.1-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/terraform-docs/terraform-docs/releases/assets/739786872"
-
-[tools."aqua:terraform-docs/terraform-docs"."platforms.macos-x64"]
-checksum = "sha256:a6d20108903921988075dabd5ce85602ccd551a4c8d8c83070289d928829e04e"
-checksum_source = "mise-versions"
-url = "https://github.com/terraform-docs/terraform-docs/releases/download/v0.25.1/terraform-docs-v0.25.1-darwin-amd64.tar.gz"
-url_api = "https://api.github.com/repos/terraform-docs/terraform-docs/releases/assets/739787003"
-
-[tools."aqua:terraform-docs/terraform-docs"."platforms.windows-x64"]
-checksum = "sha256:b9d1ceaf9136fcf4ddce55a5590cc4fca19ac349542c51c28b8dfa642ed85fa8"
-checksum_source = "mise-versions"
-url = "https://github.com/terraform-docs/terraform-docs/releases/download/v0.25.1/terraform-docs-v0.25.1-windows-amd64.zip"
-url_api = "https://api.github.com/repos/terraform-docs/terraform-docs/releases/assets/739786982"
-
-[[tools."aqua:terraform-linters/tflint"]]
-version = "0.66.0"
-backend = "aqua:terraform-linters/tflint"
-specifiers = ["0.66.0"]
-
-[tools."aqua:terraform-linters/tflint"."platforms.linux-arm64"]
-checksum = "sha256:1105a0a5ddee7cdac7957a3475571a946b839192ea1bc0c722c6c4686001067e"
-url = "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_linux_arm64.zip"
-url_api = "https://api.github.com/repos/terraform-linters/tflint/releases/assets/724463994"
-provenance = "github-attestations"
-
-[tools."aqua:terraform-linters/tflint"."platforms.linux-arm64-musl"]
-checksum = "sha256:1105a0a5ddee7cdac7957a3475571a946b839192ea1bc0c722c6c4686001067e"
-url = "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_linux_arm64.zip"
-url_api = "https://api.github.com/repos/terraform-linters/tflint/releases/assets/724463994"
-provenance = "github-attestations"
-
-[tools."aqua:terraform-linters/tflint"."platforms.linux-x64"]
-checksum = "sha256:22be11cadc25cd02401e94c0ccc91aa63467debb8485c2a755d98f4c0a9d1e2e"
-url = "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_linux_amd64.zip"
-url_api = "https://api.github.com/repos/terraform-linters/tflint/releases/assets/724464090"
-provenance = "github-attestations"
-
-[tools."aqua:terraform-linters/tflint"."platforms.linux-x64-musl"]
-checksum = "sha256:22be11cadc25cd02401e94c0ccc91aa63467debb8485c2a755d98f4c0a9d1e2e"
-url = "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_linux_amd64.zip"
-url_api = "https://api.github.com/repos/terraform-linters/tflint/releases/assets/724464090"
-provenance = "github-attestations"
-
-[tools."aqua:terraform-linters/tflint"."platforms.macos-arm64"]
-checksum = "sha256:859b26af07ead7e65cee7eec9d050b2e2571dc28395b7a39191cae088cd67803"
-url = "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_darwin_arm64.zip"
-url_api = "https://api.github.com/repos/terraform-linters/tflint/releases/assets/724463988"
-provenance = "github-attestations"
-
-[tools."aqua:terraform-linters/tflint"."platforms.macos-x64"]
-checksum = "sha256:e2d98b60adb2602a252ee9efb036e237edf13c8fda91f4d513d3357e1a01a889"
-url = "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_darwin_amd64.zip"
-url_api = "https://api.github.com/repos/terraform-linters/tflint/releases/assets/724463991"
-provenance = "github-attestations"
-
-[tools."aqua:terraform-linters/tflint"."platforms.windows-x64"]
-checksum = "sha256:e3acd1d89c735ce6e09108c9277f26076ebeb385c1f77a73c1cbf1826ed626a7"
-url = "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_windows_amd64.zip"
-url_api = "https://api.github.com/repos/terraform-linters/tflint/releases/assets/724464085"
-provenance = "github-attestations"
-
-[[tools."aqua:yannh/kubeconform"]]
-version = "0.8.0"
-backend = "aqua:yannh/kubeconform"
-specifiers = ["0.8.0"]
-
-[tools."aqua:yannh/kubeconform"."platforms.linux-arm64"]
-checksum = "sha256:1f53fc8e81258197a35e8603054162a5af1de8c5af13746c71ab680d9534ed87"
-checksum_source = "mise-versions"
-url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/yannh/kubeconform/releases/assets/438612685"
-
-[tools."aqua:yannh/kubeconform"."platforms.linux-arm64-musl"]
-checksum = "sha256:1f53fc8e81258197a35e8603054162a5af1de8c5af13746c71ab680d9534ed87"
-checksum_source = "mise-versions"
-url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/yannh/kubeconform/releases/assets/438612685"
-
-[tools."aqua:yannh/kubeconform"."platforms.linux-x64"]
-checksum = "sha256:9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883"
-checksum_source = "mise-versions"
-url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/yannh/kubeconform/releases/assets/438612666"
-
-[tools."aqua:yannh/kubeconform"."platforms.linux-x64-musl"]
-checksum = "sha256:9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883"
-checksum_source = "mise-versions"
-url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/yannh/kubeconform/releases/assets/438612666"
-
-[tools."aqua:yannh/kubeconform"."platforms.macos-arm64"]
-checksum = "sha256:f84f4dfbebf4a6b0b230385fa065a39ea35e02608c2b50d025dcf64775a69d67"
-checksum_source = "mise-versions"
-url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/yannh/kubeconform/releases/assets/438612680"
-
-[tools."aqua:yannh/kubeconform"."platforms.macos-x64"]
-checksum = "sha256:71dbc87ac9f24099a62b93570e65aa06312ba6ac8aea63b7f86e9d999edf5a92"
-checksum_source = "mise-versions"
-url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-darwin-amd64.tar.gz"
-url_api = "https://api.github.com/repos/yannh/kubeconform/releases/assets/438612679"
-
-[tools."aqua:yannh/kubeconform"."platforms.windows-x64"]
-checksum = "sha256:e3f56102bcf4f50b034a567e2482a1c5330799983ddd655952310211aef73d93"
-checksum_source = "mise-versions"
-url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-windows-amd64.zip"
-url_api = "https://api.github.com/repos/yannh/kubeconform/releases/assets/438612665"
-
-[[tools."github:GregoireF/addlicense"]]
-version = "1.0.1"
-backend = "github:GregoireF/addlicense"
-specifiers = ["1.0.1"]
-
-[tools."github:GregoireF/addlicense"."platforms.linux-arm64"]
-checksum = "sha256:ba20261c2fe7cd637fadd6959a05e8a9f70f5e9e2c71069f410541c6b05d3f00"
-checksum_source = "mise-versions"
-url = "https://github.com/GregoireF/addlicense/releases/download/v1.0.1/addlicense_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/GregoireF/addlicense/releases/assets/429487222"
-
-[tools."github:GregoireF/addlicense"."platforms.linux-arm64-musl"]
-checksum = "sha256:ba20261c2fe7cd637fadd6959a05e8a9f70f5e9e2c71069f410541c6b05d3f00"
-checksum_source = "mise-versions"
-url = "https://github.com/GregoireF/addlicense/releases/download/v1.0.1/addlicense_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/GregoireF/addlicense/releases/assets/429487222"
-
-[tools."github:GregoireF/addlicense"."platforms.linux-x64"]
-checksum = "sha256:54516720d9bf7350f2ed97699638708f83478433628c114712a047c8bdf3da1d"
-checksum_source = "mise-versions"
-url = "https://github.com/GregoireF/addlicense/releases/download/v1.0.1/addlicense_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/GregoireF/addlicense/releases/assets/429487219"
-
-[tools."github:GregoireF/addlicense"."platforms.linux-x64-musl"]
-checksum = "sha256:54516720d9bf7350f2ed97699638708f83478433628c114712a047c8bdf3da1d"
-checksum_source = "mise-versions"
-url = "https://github.com/GregoireF/addlicense/releases/download/v1.0.1/addlicense_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/GregoireF/addlicense/releases/assets/429487219"
-
-[tools."github:GregoireF/addlicense"."platforms.macos-arm64"]
-checksum = "sha256:3f06240031b8cb4b9f030a013ecc6d8ec80cbf369c441a6601626653b52a2638"
-checksum_source = "mise-versions"
-url = "https://github.com/GregoireF/addlicense/releases/download/v1.0.1/addlicense_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/GregoireF/addlicense/releases/assets/429487225"
-
-[tools."github:GregoireF/addlicense"."platforms.macos-x64"]
-checksum = "sha256:f14d2ba8607e2988adc58155800d973654f87c4031d4fa3da674c6f8e21a9aa5"
-checksum_source = "mise-versions"
-url = "https://github.com/GregoireF/addlicense/releases/download/v1.0.1/addlicense_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/GregoireF/addlicense/releases/assets/429487220"
-
-[tools."github:GregoireF/addlicense"."platforms.windows-x64"]
-checksum = "sha256:42b316c19de4f74551d804c6c1a790f2a88a284700f6410244f4719a44a7979c"
-checksum_source = "mise-versions"
-url = "https://github.com/GregoireF/addlicense/releases/download/v1.0.1/addlicense_windows_amd64.zip"
-url_api = "https://api.github.com/repos/GregoireF/addlicense/releases/assets/429487233"
 
 [[tools."github:GregoireF/kiwa"]]
 version = "0.1.0"
@@ -1050,6 +547,94 @@ checksum = "sha256:779ae77125eef566f9519235a57737d496a05924d40a893f82d86b22e3c7a
 url = "https://github.com/GregoireF/ship-it/releases/download/v0.2.0/ship_0.2.0_windows_amd64.zip"
 url_api = "https://api.github.com/repos/GregoireF/ship-it/releases/assets/870421529"
 provenance = "github-attestations"
+
+[[tools.go]]
+version = "1.27.5"
+backend = "core:go"
+specifiers = ["1.27.5"]
+
+[tools.go."platforms.linux-arm64"]
+checksum = "sha256:6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb"
+url = "https://dl.google.com/go/go1.27.5.linux-arm64.tar.gz"
+
+[tools.go."platforms.linux-arm64-musl"]
+checksum = "sha256:6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb"
+url = "https://dl.google.com/go/go1.27.5.linux-arm64.tar.gz"
+
+[tools.go."platforms.linux-x64"]
+checksum = "sha256:174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
+url = "https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz"
+
+[tools.go."platforms.linux-x64-musl"]
+checksum = "sha256:174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
+url = "https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz"
+
+[tools.go."platforms.macos-arm64"]
+checksum = "sha256:fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0"
+url = "https://dl.google.com/go/go1.27.5.darwin-arm64.tar.gz"
+
+[tools.go."platforms.macos-x64"]
+checksum = "sha256:830cfc7aa9cac957f03908131bee2a0e0e5d5b22f1596e2b5dcdd8740e1ee597"
+url = "https://dl.google.com/go/go1.27.5.darwin-amd64.tar.gz"
+
+[tools.go."platforms.windows-x64"]
+checksum = "sha256:d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847"
+url = "https://dl.google.com/go/go1.27.5.windows-amd64.zip"
+
+[[tools."go:cuelang.org/go/cmd/cue"]]
+version = "0.18.0"
+backend = "go:cuelang.org/go/cmd/cue"
+specifiers = ["0.18.0"]
+
+[[tools."go:github.com/GregoireF/addlicense/cmd/addlicense"]]
+version = "1.0.1"
+backend = "go:github.com/GregoireF/addlicense/cmd/addlicense"
+specifiers = ["1.0.1"]
+
+[[tools."go:github.com/aquasecurity/trivy/cmd/trivy"]]
+version = "0.77.0"
+backend = "go:github.com/aquasecurity/trivy/cmd/trivy"
+specifiers = ["0.77.0"]
+
+[[tools."go:github.com/cli/cli/v2/cmd/gh"]]
+version = "2.107.0"
+backend = "go:github.com/cli/cli/v2/cmd/gh"
+specifiers = ["2.107.0"]
+
+[[tools."go:github.com/getsops/sops/v3/cmd/sops"]]
+version = "3.13.3"
+backend = "go:github.com/getsops/sops/v3/cmd/sops"
+specifiers = ["3.13.3"]
+
+[[tools."go:github.com/k3d-io/k3d/v5"]]
+version = "5.9.0"
+backend = "go:github.com/k3d-io/k3d/v5"
+specifiers = ["5.9.0"]
+
+[[tools."go:github.com/rhysd/actionlint/cmd/actionlint"]]
+version = "1.7.12"
+backend = "go:github.com/rhysd/actionlint/cmd/actionlint"
+specifiers = ["1.7.12"]
+
+[[tools."go:github.com/terraform-docs/terraform-docs"]]
+version = "0.25.1"
+backend = "go:github.com/terraform-docs/terraform-docs"
+specifiers = ["0.25.1"]
+
+[[tools."go:github.com/terraform-linters/tflint"]]
+version = "0.66.0"
+backend = "go:github.com/terraform-linters/tflint"
+specifiers = ["0.66.0"]
+
+[[tools."go:github.com/yannh/kubeconform/cmd/kubeconform"]]
+version = "0.8.0"
+backend = "go:github.com/yannh/kubeconform/cmd/kubeconform"
+specifiers = ["0.8.0"]
+
+[[tools."go:helm.sh/helm/v4/cmd/helm"]]
+version = "4.3.3"
+backend = "go:helm.sh/helm/v4/cmd/helm"
+specifiers = ["4.3.3"]
 
 [[tools."pipx:ansible-core"]]
 version = "2.22.1"
