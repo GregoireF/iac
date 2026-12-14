@@ -48,6 +48,9 @@ variable "config" {
     # Individual PRs still need to opt-in via `gh pr merge --auto`.
     allow_auto_merge = optional(bool, false)
 
+    # GitHub Pages, published by a workflow of the repository (build type "workflow").
+    pages = optional(bool, false)
+
     branch_protection = object({
       enabled                = bool
       required_status_checks = list(string)

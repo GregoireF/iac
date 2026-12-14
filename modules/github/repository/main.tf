@@ -47,8 +47,18 @@ resource "github_repository" "this" {
 
   lifecycle {
     prevent_destroy = true
-    ignore_changes  = [auto_init]
+    # Pages is github_repository_pages's (below); the deprecated pages block would fight it.
+    ignore_changes = [auto_init, pages]
   }
+}
+
+# GitHub Pages, built and deployed by a workflow (actions/deploy-pages), never from a branch. The
+# pages block of github_repository is deprecated in provider 6.13; this resource replaces it.
+resource "github_repository_pages" "this" {
+  count = var.config.pages && !var.config.archived ? 1 : 0
+
+  repository = github_repository.this.name
+  build_type = "workflow"
 }
 
 # Dependabot vulnerability alerts. The `vulnerability_alerts` argument of github_repository is

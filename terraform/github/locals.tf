@@ -399,8 +399,10 @@ locals {
 
     actionshelf = {
       description            = "Keep the GitHub Actions workflows of many repositories in line with one catalog: detect, adopt, sync, and check 13 rules, each with its source."
+      homepage_url           = "https://gregoiref.github.io/actionshelf/"
       topics                 = ["github-actions", "ci-cd", "workflows", "supply-chain-security", "devsecops", "cli", "python"]
       visibility             = "public"
+      pages                  = true # the documentation, deployed by pages.yml
       has_issues             = true
       has_wiki               = false
       has_projects           = false
@@ -416,6 +418,12 @@ locals {
         enabled                = true
         required_status_checks = []
         strict_status_checks   = false
+      }
+
+      # release.yml publishes to PyPI from v* tags only, by trusted publishing: the PyPI project
+      # trusts this repository, release.yml and this environment, and no token is stored.
+      environments = {
+        pypi = { deployment_branch_policy = "custom", tag_patterns = ["v*"] }
       }
     }
 
