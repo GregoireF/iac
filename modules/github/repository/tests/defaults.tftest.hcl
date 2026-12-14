@@ -100,6 +100,48 @@ run "template_repository_flag" {
   }
 }
 
+run "no_pages_by_default" {
+  command = plan
+
+  assert {
+    condition     = length(github_repository_pages.this) == 0
+    error_message = "GitHub Pages must stay off unless pages = true"
+  }
+}
+
+run "pages_built_by_a_workflow" {
+  command = plan
+
+  variables {
+    config = {
+      description            = "Documented tool"
+      topics                 = ["docs"]
+      visibility             = "public"
+      pages                  = true
+      has_issues             = true
+      has_wiki               = false
+      has_projects           = false
+      allow_merge_commit     = false
+      allow_squash_merge     = true
+      allow_rebase_merge     = false
+      delete_branch_on_merge = true
+      archived               = false
+      inject_standard_files  = false
+      branch_protection = {
+        enabled                = true
+        required_status_checks = ["Plan"]
+      }
+      environments = {}
+      deploy_keys  = {}
+    }
+  }
+
+  assert {
+    condition     = length(github_repository_pages.this) == 1 && github_repository_pages.this[0].build_type == "workflow"
+    error_message = "pages = true must publish GitHub Pages from a workflow, not from a branch"
+  }
+}
+
 run "vulnerability_alerts_always_enabled" {
   command = plan
 
