@@ -9,8 +9,8 @@ locals {
   # ---------------------------------------------------------------------------
   repositories = {
     ".github" = {
-      description            = "Default community health files and reusable GitHub templates for all repositories."
-      topics                 = ["github-templates", "issue-templates", "pull-request-templates", "community-health", "github-actions"]
+      description            = "Default community health files and issue and pull request templates shared by every GregoireF repository."
+      topics                 = ["community-health", "issue-templates", "pull-request-templates", "github-templates"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -31,8 +31,8 @@ locals {
     }
 
     iac = {
-      description            = "One-maintainer platform as code: OpenTofu governs every GitHub repository, Flux reconciles Kubernetes, OPA and Kyverno gate each change. Encrypted state in Git, zero cost, every claim proven in CI."
-      topics                 = ["opentofu", "infrastructure-as-code", "iac", "platform-engineering", "gitops", "flux", "kubernetes", "k3d", "policy-as-code", "opa", "kyverno", "sops", "age", "github-actions", "github-app", "devcontainer", "mise", "supply-chain-security", "openssf-scorecard", "self-service"]
+      description            = "Platform as code for the GregoireF repositories: OpenTofu governs GitHub, Flux reconciles Kubernetes, and OPA and Kyverno gate every change."
+      topics                 = ["infrastructure-as-code", "platform-engineering", "opentofu", "gitops", "flux", "kubernetes", "policy-as-code", "opa", "kyverno", "sops", "github-app", "supply-chain-security"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -62,9 +62,9 @@ locals {
     }
 
     homebrew-tap = {
-      description  = "Homebrew formulae, Scoop manifests and a catalog for the GregoireF command-line tools; each version is verified and install-tested before it is published."
+      description  = "Homebrew, Scoop, WinGet and Nix packages of the GregoireF command-line tools, each version verified and install-tested before it is published."
       homepage_url = "https://gregoiref.github.io/homebrew-tap/"
-      topics       = ["homebrew", "homebrew-tap", "scoop", "scoop-bucket", "winget", "nix", "package-manager", "cli", "developer-tools", "supply-chain-security"]
+      topics       = ["homebrew", "homebrew-tap", "scoop", "scoop-bucket", "winget", "nix", "aqua", "package-manager", "cli", "developer-tools", "supply-chain-security", "slsa"]
       visibility   = "public"
       # Nightly install tests open an issue when an install breaks; the issue
       # template sends tool bugs to the tool's repository.
@@ -96,7 +96,7 @@ locals {
 
     addlicense = {
       description = "Command-line tool that adds, checks and removes SPDX license headers in source files, for monorepos and CI."
-      topics      = ["go", "cli", "license", "license-headers", "spdx", "reuse", "compliance", "developer-tools", "ci"]
+      topics      = ["cli", "go", "developer-tools", "license", "license-headers", "spdx", "reuse", "compliance", "monorepo", "ci"]
       visibility  = "public"
       has_issues  = true
       # Its former wiki pages live in docs/ (ADR 0017).
@@ -120,7 +120,7 @@ locals {
 
     addlicense-action = {
       description            = "GitHub Action that adds, checks and removes SPDX license headers with addlicense."
-      topics                 = ["github-action", "github-actions", "license", "license-headers", "spdx", "reuse", "compliance", "developer-tools", "ci"]
+      topics                 = ["github-action", "github-actions", "developer-tools", "license", "license-headers", "spdx", "reuse", "compliance", "ci"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -147,7 +147,7 @@ locals {
 
     ship-it = {
       description            = "Command-line tool that turns work in progress into a branch, a conventional commit and a GitHub pull request, with checks, a secret scan and undo."
-      topics                 = ["go", "cli", "git", "github", "pull-requests", "conventional-commits", "stacked-prs", "developer-tools", "mcp", "ai-agents"]
+      topics                 = ["cli", "go", "developer-tools", "git", "github", "pull-requests", "conventional-commits", "stacked-prs", "mcp", "ai-agents"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -243,8 +243,8 @@ locals {
     }
 
     kiwa = {
-      description            = "Command-line tool and terminal UI that lists every task of every project on a machine, from their manifests, and runs it; also an MCP server."
-      topics                 = ["rust", "cli", "tui", "developer-tools", "task-runner", "monorepo", "workspace", "docker", "devcontainer", "mcp", "ai-agents"]
+      description            = "Command-line tool and terminal UI that finds every task of every project on a machine and runs it, for people and for AI agents through MCP."
+      topics                 = ["cli", "rust", "developer-tools", "tui", "task-runner", "monorepo", "workspace", "devcontainer", "docker", "mcp", "ai-agents"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -283,8 +283,8 @@ locals {
     # Profile repository: its workflows draw the cards and merge their own pull requests. The README
     # keeps its hand-written part; iac only adds a generated block between markers (roadmap).
     GregoireF = {
-      description            = "Source of the GregoireF GitHub profile: a TypeScript generator draws its README cards, refreshed by GitHub Actions."
-      topics                 = ["profile-readme", "github-profile", "typescript", "bun", "svg", "github-actions", "automation"]
+      description            = "Source of the GregoireF GitHub profile: a TypeScript generator draws its README cards and GitHub Actions refreshes them."
+      topics                 = ["github-profile", "profile-readme", "typescript", "bun", "svg", "github-actions", "automation"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -310,7 +310,7 @@ locals {
 
     telly = {
       description            = "Windows app for live French TV and radio, made for elderly users: big tiles, a remote-like keyboard and silent updates."
-      topics                 = ["windows", "desktop-app", "wpf", "dotnet", "csharp", "tv", "radio", "iptv", "libvlc", "velopack", "accessibility"]
+      topics                 = ["desktop-app", "windows", "dotnet", "csharp", "wpf", "tv", "radio", "iptv", "libvlc", "velopack", "accessibility"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -376,7 +376,7 @@ locals {
     # required checks come with the workflows actionshelf writes.
     utils = {
       description            = "Shared norms, configurations and libraries of the GregoireF repositories, generated from CUE."
-      topics                 = ["cue", "norms", "configuration", "conventions", "platform-engineering"]
+      topics                 = ["cue", "norms", "configuration", "conventions", "json-schema", "platform-engineering"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -398,9 +398,9 @@ locals {
     }
 
     actionshelf = {
-      description            = "Keep the GitHub Actions workflows of many repositories in line with one catalog: detect, adopt, sync, and check 13 rules, each with its source."
+      description            = "Command-line tool that keeps the GitHub Actions workflows of many repositories in line with one catalog: it detects, adopts, syncs and checks them, each rule with its source."
       homepage_url           = "https://gregoiref.github.io/actionshelf/"
-      topics                 = ["github-actions", "ci-cd", "workflows", "supply-chain-security", "devsecops", "cli", "python"]
+      topics                 = ["cli", "python", "developer-tools", "github-actions", "workflows", "ci-cd", "devsecops", "supply-chain-security", "openssf"]
       visibility             = "public"
       pages                  = true # the documentation, deployed by pages.yml
       has_issues             = true
@@ -428,8 +428,8 @@ locals {
     }
 
     actionshelf-catalog = {
-      description            = "Reusable GitHub Actions workflows, hardened and least-privilege, pinned by commit SHA, with the index that actionshelf reads."
-      topics                 = ["github-actions", "reusable-workflows", "ci-cd", "supply-chain-security", "devsecops", "actionshelf"]
+      description            = "Catalog of hardened, least-privilege reusable GitHub Actions workflows, pinned by commit, that actionshelf installs and keeps current."
+      topics                 = ["github-actions", "reusable-workflows", "ci-cd", "devsecops", "supply-chain-security", "actionshelf"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
@@ -450,8 +450,8 @@ locals {
     }
 
     actionshelf-action = {
-      description            = "GitHub Action that runs actionshelf in CI: rule checks annotated on the pull request, sync drift, OSPS Baseline and event policy."
-      topics                 = ["github-actions", "github-action", "ci-cd", "supply-chain-security", "openssf", "actionshelf"]
+      description            = "GitHub Action that runs actionshelf in CI and annotates pull requests with rule findings, workflow drift and OpenSSF Baseline gaps."
+      topics                 = ["github-action", "github-actions", "ci-cd", "devsecops", "supply-chain-security", "openssf", "actionshelf"]
       visibility             = "public"
       has_issues             = true
       has_wiki               = false
