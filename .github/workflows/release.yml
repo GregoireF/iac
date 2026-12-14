@@ -181,7 +181,7 @@ jobs:
         with:
           version: ${{ env.MISE_VERSION }}
           cache: false
-          install_args: aqua:aquasecurity/trivy
+          install_args: core:go go:github.com/aquasecurity/trivy/cmd/trivy
 
       - name: Read the version and its notes
         id: version
