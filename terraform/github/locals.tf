@@ -418,6 +418,28 @@ locals {
         strict_status_checks   = false
       }
     }
+
+    actionshelf-catalog = {
+      description            = "Reusable GitHub Actions workflows, hardened and least-privilege, pinned by commit SHA, with the index that actionshelf reads."
+      topics                 = ["github-actions", "reusable-workflows", "ci-cd", "supply-chain-security", "devsecops", "actionshelf"]
+      visibility             = "public"
+      has_issues             = true
+      has_wiki               = false
+      has_projects           = false
+      allow_merge_commit     = false
+      allow_squash_merge     = true
+      allow_rebase_merge     = false
+      delete_branch_on_merge = true
+      archived               = false
+      allow_auto_merge       = true
+      inject_standard_files  = false
+
+      branch_protection = {
+        enabled                = true
+        required_status_checks = []
+        strict_status_checks   = false
+      }
+    }
   }
 
   # Repository variables that switch jobs on in the repositories' own workflows: code scanning
