@@ -41,7 +41,7 @@ Everything else merges into the repository it serves, or is deleted.
 | `addlicense-action` | 1 | Kept separate for its Marketplace listing; it pins the addlicense release it runs |
 | `homebrew-tap` | 1 | Kept: Homebrew formulae and the Scoop bucket |
 | `sandbox` | 3 (test target) | `ship-it-sandbox` renamed; the only disposable target for every tool's live tests |
-| `github-issue-templates` | — | A fork the maintainer contributed to; kept as is, outside the fleet norms |
+| `github-issue-templates` | — | A fork the maintainer contributed to. Archived by `iac` on 2026-12-14: the fleet's templates live in `.github` |
 | `notiftk`, `dd-toolkit`, `forge-ui` | — | Deleted by the maintainer during the 2026-12 cleanup |
 | `actionshelf`, `actionshelf-catalog`, `actionshelf-action`, `portfolio`, `wrapped-github` | — | Local only; each is decided by this rule at its publication |
 
