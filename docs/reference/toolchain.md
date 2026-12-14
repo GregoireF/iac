@@ -43,7 +43,12 @@ each of them for each binary (actionlint 49, k3d 64, sops 51, addlicense 65). Bu
 same versions carry none of those. OpenTofu, Kyverno, Flux and kubectl stay on `aqua`: their modules use
 `replace` directives, which `go install` refuses. Built from source, Trivy and addlicense report `dev` as
 their version; the version that matters is the one pinned here.
-`mise.lock` covers `linux-x64`, `linux-arm64` and `macos-arm64`. A version change without a lock change
+
+The dev container's Go binaries are judged by govulncheck (`mise run audit:go`), not by Trivy. Trivy matches
+versions: a module that has a flaw is reported, whether or not the binary calls the flawed code. govulncheck
+reads the symbols linked into each binary and reports only a flaw whose code is there to be called: 90 for
+the 28 Go binaries, where Trivy counted 135. Its SARIF goes to the Security tab as `govulncheck-devcontainer`;
+Trivy skips the binaries it lists, and keeps the Debian and Python packages and the binaries that are not Go.`mise.lock` covers `linux-x64`, `linux-arm64` and `macos-arm64`. A version change without a lock change
 fails `mise install --locked`; Renovate runs `mise lock` after each bump.
 
 ## Images and features

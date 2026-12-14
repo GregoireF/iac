@@ -44,7 +44,7 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
-      security-events: write # Trivy SARIF
+      security-events: write # Trivy and govulncheck SARIF
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -71,6 +71,18 @@ jobs:
             -v "$GITHUB_WORKSPACE:/workspaces/iac" -w /workspaces/iac \
             "$LOCAL_TAG" \
             bash -lc 'git config --global --add safe.directory /workspaces/iac && mise run check'
+      # The Go binaries are judged by govulncheck, on what they call; Trivy skips them (ADR 0008).
+      - name: govulncheck (the Go tools, on the code they call)
+        run: |
+          docker run --rm \
+            -e MISE_TRUSTED_CONFIG_PATHS=/workspaces/iac \
+            -v "$GITHUB_WORKSPACE:/workspaces/iac" -w /workspaces/iac \
+            "$LOCAL_TAG" \
+            bash -lc 'mise run audit:go govulncheck-devcontainer.sarif'
+      - uses: github/codeql-action/upload-sarif@9e0d7b8d25671d64c341c19c0152d693099fb5ba # v4.35.5
+        with:
+          sarif_file: govulncheck-devcontainer.sarif
+          category: govulncheck-devcontainer
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           version: ${{ env.MISE_VERSION }}
@@ -80,10 +92,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       # Every severity, but only what has a fix: a finding without one (a Debian "will not fix", say)
       # offers no action, and buried the fixable ones. The full report stays in this job's log.
+      # The system and Python packages, and the binaries that are not Go: govulncheck has the Go ones.
       - name: Trivy (every fixable finding to the Security tab)
         run: |
-          trivy image --format sarif --output trivy-devcontainer.sarif --ignore-unfixed --quiet "$LOCAL_TAG"
-          trivy image --format table --quiet "$LOCAL_TAG"
+          mapfile -t skip < <(sed 's/^/--skip-files=/' govulncheck-devcontainer.binaries)
+          trivy image "${skip[@]}" --format sarif --output trivy-devcontainer.sarif --ignore-unfixed --quiet "$LOCAL_TAG"
+          trivy image "${skip[@]}" --format table --quiet "$LOCAL_TAG"
       - uses: github/codeql-action/upload-sarif@9e0d7b8d25671d64c341c19c0152d693099fb5ba # v4.35.5
         with:
           sarif_file: trivy-devcontainer.sarif
