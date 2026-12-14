@@ -34,6 +34,8 @@ concurrency:
 env:
   MISE_VERSION: "2026.12.6" # renovate: datasource=github-releases depName=jdx/mise
   LOCAL_TAG: iac-devcontainer:ci
+  # Go's own source tree: its test fixtures include private keys, which Trivy reports as secrets.
+  TRIVY_SKIP_DIRS: "**/mise/installs/go/*/src"
 
 jobs:
   test:
