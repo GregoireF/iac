@@ -79,7 +79,7 @@ jobs:
             -v "$GITHUB_WORKSPACE:/workspaces/iac" -w /workspaces/iac \
             "$LOCAL_TAG" \
             bash -lc 'mise run audit:go govulncheck-devcontainer.sarif'
-      - uses: github/codeql-action/upload-sarif@9e0d7b8d25671d64c341c19c0152d693099fb5ba # v4.35.5
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: govulncheck-devcontainer.sarif
           category: govulncheck-devcontainer
@@ -98,7 +98,7 @@ jobs:
           mapfile -t skip < <(sed 's/^/--skip-files=/' govulncheck-devcontainer.binaries)
           trivy image "${skip[@]}" --format sarif --output trivy-devcontainer.sarif --ignore-unfixed --quiet "$LOCAL_TAG"
           trivy image "${skip[@]}" --format table --quiet "$LOCAL_TAG"
-      - uses: github/codeql-action/upload-sarif@9e0d7b8d25671d64c341c19c0152d693099fb5ba # v4.35.5
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy-devcontainer.sarif
           category: trivy-devcontainer
