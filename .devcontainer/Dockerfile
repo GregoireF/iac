@@ -68,12 +68,15 @@ COPY --chown=${USERNAME}:${USERNAME} .mise/locks/ .mise/locks/
 # Downloads stay in a BuildKit cache: faster rebuilds, and no archive left in the image. The Go module
 # cache of the go: tools goes there too: module sources (test keys included) never reach a layer.
 # The activation line must stay literal in .bashrc: it is evaluated by each shell (SC2016 is intended).
+# uv installs every Python tool, so the interpreter's own pip goes: it only carried a pkg_resources
+# vendored from an old setuptools, which Trivy reports.
 # hadolint ignore=SC2016
 RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN,uid=${USER_UID} \
     --mount=type=cache,target=/home/${USERNAME}/.cache,uid=${USER_UID},gid=${USER_GID},sharing=locked \
     export UV_LINK_MODE=copy GOMODCACHE=/home/${USERNAME}/.cache/go-mod \
  && mise trust --yes mise.toml \
  && mise install --locked aqua:astral-sh/uv core:python \
+ && "$(mise where core:python)/bin/python3" -m pip uninstall --yes --quiet pip \
  && mise install --locked \
  && mise reshim \
  && echo 'eval "$(mise activate bash)"' >> "/home/${USERNAME}/.bashrc"
