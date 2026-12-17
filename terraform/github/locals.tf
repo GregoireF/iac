@@ -437,9 +437,12 @@ locals {
       inject_standard_files  = false
 
       branch_protection = {
-        enabled                = true
-        required_status_checks = []
+        enabled = true
+        # `ci passed` gathers every job of ci.yml (tests on Linux and Windows, lint, docs, build).
+        # The checks of the catalog (title, signoff, zizmor...) join once actionshelf syncs them.
+        required_status_checks = ["ci passed"]
         strict_status_checks   = false
+        dismiss_stale_reviews  = true
       }
 
       # release.yml publishes to PyPI from v* tags only, by trusted publishing: the PyPI project
@@ -465,9 +468,12 @@ locals {
       inject_standard_files  = false
 
       branch_protection = {
-        enabled                = true
-        required_status_checks = []
+        enabled = true
+        # `gate` gathers the catalog's whole CI: zizmor and actionlint, actions-lock, secrets, REUSE,
+        # title, sign-off, changelog, the index check and the tests.
+        required_status_checks = ["gate"]
         strict_status_checks   = false
+        dismiss_stale_reviews  = true
       }
     }
 
@@ -509,9 +515,11 @@ locals {
       inject_standard_files  = false
 
       branch_protection = {
-        enabled                = true
-        required_status_checks = []
+        enabled = true
+        # `ci passed` gathers ci.yml, the action run on Linux, Windows and macOS included.
+        required_status_checks = ["ci passed"]
         strict_status_checks   = false
+        dismiss_stale_reviews  = true
       }
     }
   }
