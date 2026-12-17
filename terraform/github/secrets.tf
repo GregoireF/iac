@@ -21,8 +21,6 @@ locals {
     "homebrew-tap:publish:TAP_SIGNING_KEY" = { repository = "homebrew-tap", environment = "publish", name = "TAP_SIGNING_KEY", key = "tap_signing_key" }
     # Fine-grained token, public_repo on the winget-pkgs fork only (no OIDC exists, ADR 0005).
     "homebrew-tap:winget:WINGET_TOKEN" = { repository = "homebrew-tap", environment = "winget", name = "WINGET_TOKEN", key = "winget_token" }
-    # crates.io token until trusted publishing replaces it (ADR 0005).
-    "kiwa:release:CARGO_REGISTRY_TOKEN" = { repository = "kiwa", environment = "release", name = "CARGO_REGISTRY_TOKEN", key = "kiwa_cargo_registry_token" }
     # The GitHub App ship-it's live tests use on the sandbox repository.
     "ship-it:sandbox:SANDBOX_APP_CLIENT_ID"   = { repository = "ship-it", environment = "sandbox", name = "SANDBOX_APP_CLIENT_ID", key = "ship_it_sandbox_app_client_id" }
     "ship-it:sandbox:SANDBOX_APP_PRIVATE_KEY" = { repository = "ship-it", environment = "sandbox", name = "SANDBOX_APP_PRIVATE_KEY", key = "ship_it_sandbox_app_private_key" }
