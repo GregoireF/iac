@@ -76,8 +76,12 @@ jobs:
           version: ${{ env.MISE_VERSION }}
           cache: false
           install_args: core:python aqua:astral-sh/uv pipx:ansible-core pipx:ansible-lint
-      # The cluster roles run for real in k8s-e2e.yml
+      # The cluster roles run for real in k8s-e2e.yml. `mise run` would first install every tool of
+      # mise.toml, building gh from source among them, and the job ran out of time doing so: the
+      # tools above are all the task needs.
       - run: mise run ansible:lint
+        env:
+          MISE_TASK_RUN_AUTO_INSTALL: "false"
 
   security:
     name: security
