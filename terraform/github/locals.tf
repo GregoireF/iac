@@ -89,8 +89,9 @@ locals {
       environments = {
         # Holds TAP_SIGNING_KEY (secrets.tf): protected branches only, so a run from another branch cannot sign.
         publish = { deployment_branch_policy = "protected" }
-        # Holds WINGET_TOKEN for the WinGet submissions.
-        winget = { deployment_branch_policy = "all" }
+        # Holds WINGET_TOKEN for the WinGet submissions, made by sync.yml and checked by secrets.yml,
+        # both scheduled on main: protected branches only, like publish.
+        winget = { deployment_branch_policy = "protected" }
       }
     }
 
@@ -273,10 +274,11 @@ locals {
         dismiss_stale_reviews = true
       }
 
-      # dist's release jobs run from v* tags; CARGO_REGISTRY_TOKEN is an environment secret until
-      # crates.io trusted publishing replaces it (ADR 0005).
+      # dist's release jobs run from v* tags, so only those tags reach the environment;
+      # CARGO_REGISTRY_TOKEN is an environment secret until crates.io trusted publishing
+      # replaces it (ADR 0005).
       environments = {
-        release = { deployment_branch_policy = "all" }
+        release = { deployment_branch_policy = "custom", tag_patterns = ["v*"] }
       }
     }
 
@@ -339,8 +341,8 @@ locals {
       }
 
       environments = {
-        # release.yml runs from v* tags.
-        release = { deployment_branch_policy = "all" }
+        # release.yml runs from v* tags, and the owner approves each publication.
+        release = { deployment_branch_policy = "custom", tag_patterns = ["v*"], reviewers = ["GregoireF"] }
         # The nightly channels.yml signs the channel list with CHANNELS_SIGNING_KEY (secrets.tf), on main only.
         channels = { deployment_branch_policy = "protected" }
       }
