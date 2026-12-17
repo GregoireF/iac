@@ -10,8 +10,7 @@ data "sops_file" "github" {
 
 locals {
   repository_secrets = {
-    # The profile's card generators.
-    "GregoireF:METRICS_TOKEN"  = { repository = "GregoireF", name = "METRICS_TOKEN", key = "profile_metrics_token" }
+    # The profile's WakaTime card.
     "GregoireF:WAKATIME_TOKEN" = { repository = "GregoireF", name = "WAKATIME_TOKEN", key = "profile_wakatime_token" }
   }
 
